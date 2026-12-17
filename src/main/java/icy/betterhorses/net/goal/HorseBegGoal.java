@@ -26,7 +26,8 @@ public class HorseBegGoal extends Goal {
     @Override
     public boolean canUse() {
         if (horse.tickCount < calmUntil || !settled()) return false;
-        player = horse.level().getNearestPlayer(WATCHERS, horse);
+        // 1.21.4 port: TargetingConditions lookups moved to ServerLevel (goals only run on the server)
+        player = horse.level() instanceof net.minecraft.server.level.ServerLevel sl ? sl.getNearestPlayer(WATCHERS, horse) : null;
         return player != null && holdingTreat(player);
     }
 

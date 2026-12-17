@@ -14,7 +14,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.animal.horse.Horse;
@@ -170,7 +170,7 @@ public final class HorseManagement {
         ServerLevel level = player.serverLevel();
         CompoundTag copy = body.copy();
         copy.remove("BH_Death");
-        Entity loaded = EntityType.loadEntityRecursive(copy, level, entity -> entity);
+        Entity loaded = EntityType.loadEntityRecursive(copy, level, net.minecraft.world.entity.EntitySpawnReason.LOAD, entity -> entity);
         if (!(loaded instanceof AbstractHorse horse)) {
             IcysBetterHorses.LOGGER.warn("[revive] death record of horse {} did not load as a horse", horseId);
             return Outcome.fail(MSG_FAILED);
@@ -507,7 +507,7 @@ public final class HorseManagement {
         ServerLevel level = known == null ? null : server.getLevel(known.dimension());
         if (level == null) level = server.overworld();
 
-        Entity entity = EntityType.loadEntityRecursive(snapshot, level, loaded -> loaded);
+        Entity entity = EntityType.loadEntityRecursive(snapshot, level, net.minecraft.world.entity.EntitySpawnReason.LOAD, loaded -> loaded);
         if (!(entity instanceof AbstractHorse horse)) return null;
 
         horse.setId(scratchIds.decrementAndGet());
@@ -560,7 +560,7 @@ public final class HorseManagement {
 
         CompoundTag body = snapshot.copy();
         body.remove("Passengers");
-        Entity loaded = EntityType.loadEntityRecursive(body, level, entity -> entity);
+        Entity loaded = EntityType.loadEntityRecursive(body, level, net.minecraft.world.entity.EntitySpawnReason.LOAD, entity -> entity);
         if (!(loaded instanceof AbstractHorse horse)) {
             IcysBetterHorses.LOGGER.warn("[whistle] snapshot of horse {} did not deserialize to a horse", horseId);
             return null;

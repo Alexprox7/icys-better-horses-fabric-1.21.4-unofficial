@@ -173,7 +173,7 @@ public class BhBreedCoatsPageRenderer extends BookPageRenderer<BhBreedCoatsPage>
 
         Entity created;
         try {
-            created = type.create(minecraft.level);
+            created = type.create(minecraft.level, net.minecraft.world.entity.EntitySpawnReason.LOAD);
         } catch (Exception exception) {
             markErrored("could not build " + this.getPage().getEntityId(), exception);
             return;

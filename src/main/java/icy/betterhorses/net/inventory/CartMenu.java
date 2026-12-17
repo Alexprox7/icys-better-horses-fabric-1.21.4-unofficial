@@ -42,9 +42,9 @@ public class CartMenu extends AbstractContainerMenu {
     private static final int PLAYER_START = RIG_START + CartType.Attachment.values().length;
 
     private static final ResourceLocation EMPTY_CHEST =
-            ResourceLocation.fromNamespaceAndPath(IcysBetterHorses.RESOURCE_NAMESPACE, "item/empty_slot_chest");
-    private static final ResourceLocation EMPTY_HOE = ResourceLocation.withDefaultNamespace("item/empty_slot_hoe");
-    private static final ResourceLocation EMPTY_SHOVEL = ResourceLocation.withDefaultNamespace("item/empty_slot_shovel");
+            ResourceLocation.fromNamespaceAndPath(IcysBetterHorses.RESOURCE_NAMESPACE, "container/slot/cart_chest");
+    private static final ResourceLocation EMPTY_HOE = ResourceLocation.withDefaultNamespace("container/slot/hoe");
+    private static final ResourceLocation EMPTY_SHOVEL = ResourceLocation.withDefaultNamespace("container/slot/shovel");
 
     public record Opening(int cartId, int tab) {
         public static final StreamCodec<RegistryFriendlyByteBuf, Opening> CODEC = new StreamCodec<>() {
@@ -307,10 +307,9 @@ public class CartMenu extends AbstractContainerMenu {
         }
 
         @Override
-        public Pair<ResourceLocation, ResourceLocation> getNoItemIcon() {
-            return Pair.of(InventoryMenu.BLOCK_ATLAS,
-                    this.kind == CartType.Attachment.CHEST ? EMPTY_CHEST
-                            : (System.currentTimeMillis() / 1000L) % 2L == 0L ? EMPTY_HOE : EMPTY_SHOVEL);
+        public ResourceLocation getNoItemIcon() { // 1.21.4 port: slot icons are GUI sprites
+            return this.kind == CartType.Attachment.CHEST ? EMPTY_CHEST
+                    : (System.currentTimeMillis() / 1000L) % 2L == 0L ? EMPTY_HOE : EMPTY_SHOVEL;
         }
     }
 }

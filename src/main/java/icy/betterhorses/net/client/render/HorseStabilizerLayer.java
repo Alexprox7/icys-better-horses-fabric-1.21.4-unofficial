@@ -1,5 +1,6 @@
 package icy.betterhorses.net.client.render;
 
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import icy.betterhorses.net.HorseStabilizerState;
@@ -15,7 +16,7 @@ import net.minecraft.world.entity.animal.horse.AbstractHorse;
 
 import java.util.Map;
 
-public final class HorseStabilizerLayer<T extends AbstractHorse, M extends EntityModel<T>> extends RenderLayer<T, M> {
+public final class HorseStabilizerLayer<S extends LivingEntityRenderState, M extends EntityModel<? super S>> extends RenderLayer<S, M> { // 1.21.4 port: render states
 
     private record Variant(HorseStabilizerGeoRenderer renderer, double feetY, double zOffset) {}
 
@@ -62,14 +63,17 @@ public final class HorseStabilizerLayer<T extends AbstractHorse, M extends Entit
     private static final double GEO_BLOCK_ANCHOR = 0.5D;
     private static final double GEO_BLOCK_ANCHOR_Y = 0.51D;
 
-    public HorseStabilizerLayer(RenderLayerParent<T, M> renderer) {
+    public HorseStabilizerLayer(RenderLayerParent<S, M> renderer) {
         super(renderer);
     }
 
     @Override
-    public void render(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, T entity,
-                       float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks,
-                       float netHeadYaw, float headPitch) {
+    public void render(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, S bhState,
+                       float bhYRot, float bhXRot) {
+        // 1.21.4 port: the entity and partial tick come from the render state (BhRenderEntity)
+        if (!(BhRenderEntity.of(bhState) instanceof AbstractHorse entity)) return;
+        float partialTicks = BhRenderEntity.partialTick(bhState);
+        float ageInTicks = bhState.ageInTicks;
         if (entity.isInvisible() || !(entity instanceof IHorseData data) || !data.bh_hasStabilizerItem()) {
             return;
         }

@@ -71,14 +71,14 @@ public abstract class LivingEntityMixin extends Entity {
     }
 
     @Inject(method = "isInvulnerableTo", at = @At("HEAD"), cancellable = true)
-    private void bh_shrugOffSlowBlocks(DamageSource source, CallbackInfoReturnable<Boolean> cir) {
+    private void bh_shrugOffSlowBlocks(net.minecraft.server.level.ServerLevel level, DamageSource source, CallbackInfoReturnable<Boolean> cir) { // 1.21.4 port: + ServerLevel
         if (SlowBlockImmunity.shrugsOffSlowBlockDamage((LivingEntity) (Object) this, source)) {
             cir.setReturnValue(true);
         }
     }
 
     @Inject(method = "actuallyHurt", at = @At("HEAD"), cancellable = true)
-    private void bh_queueHorseMedkit(DamageSource source, float amount, CallbackInfo ci) {
+    private void bh_queueHorseMedkit(net.minecraft.server.level.ServerLevel level, DamageSource source, float amount, CallbackInfo ci) { // 1.21.4 port: + ServerLevel
         this.bh_triggerHorseMedkitAfterDamage = false;
 
         LivingEntity self = (LivingEntity) (Object) this;
@@ -86,7 +86,7 @@ public abstract class LivingEntityMixin extends Entity {
             return;
         }
 
-        if (self.isInvulnerableTo(source) || !this.bh_hasEquippedMedkit(data)) {
+        if (self.isInvulnerableTo(level, source) || !this.bh_hasEquippedMedkit(data)) {
             return;
         }
 
@@ -98,7 +98,7 @@ public abstract class LivingEntityMixin extends Entity {
     }
 
     @Inject(method = "actuallyHurt", at = @At("TAIL"))
-    private void bh_afterDamage(DamageSource source, float amount, CallbackInfo ci) {
+    private void bh_afterDamage(net.minecraft.server.level.ServerLevel level, DamageSource source, float amount, CallbackInfo ci) { // 1.21.4 port: + ServerLevel
         LivingEntity self = (LivingEntity) (Object) this;
 
         if (!this.bh_triggerHorseMedkitAfterDamage) {

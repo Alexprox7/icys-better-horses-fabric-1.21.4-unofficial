@@ -91,7 +91,7 @@ public final class BhBreedLoader {
         ResourceLocation location = wanted.indexOf(':') >= 0
                 ? ResourceLocation.tryParse(wanted)
                 : ResourceLocation.fromNamespaceAndPath(IcysBetterHorses.MOD_ID, wanted.toLowerCase(Locale.ROOT));
-        return location == null ? null : BhRegistries.archetypeTypeRegistry().get(location);
+        return location == null ? null : BhRegistries.archetypeTypeRegistry().getValue(location);
     }
 
     private static int clampRows(JsonObject root, String key, int fallback) {

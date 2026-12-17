@@ -24,7 +24,7 @@ import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.level.ServerLevelAccessor;
 
@@ -41,7 +41,7 @@ public abstract class BhBreedHorse extends Horse implements BhBreedEntity {
 
     /** Registry-backed coat definition used by 2.0.6 systems. */
     public BreedCoatSet bhCoatSet() {
-        BreedType type = BhRegistries.breedTypeRegistry().get(bhFixedBreed().location());
+        BreedType type = BhRegistries.breedTypeRegistry().getValue(bhFixedBreed().location());
         if (type == null) {
             throw new IllegalStateException("No BreedType registered for " + bhFixedBreed().location());
         }
@@ -126,7 +126,7 @@ public abstract class BhBreedHorse extends Horse implements BhBreedEntity {
     public SpawnGroupData finalizeSpawn(
             ServerLevelAccessor level,
             DifficultyInstance difficulty,
-            MobSpawnType reason,
+            EntitySpawnReason reason,
             SpawnGroupData groupData) {
         SpawnGroupData result =
                 super.finalizeSpawn(level, difficulty, reason, groupData);
@@ -166,7 +166,7 @@ public abstract class BhBreedHorse extends Horse implements BhBreedEntity {
             boolean sameBreed = other.getType() == this.getType();
             BhBreedHorse source = sameBreed || this.random.nextBoolean() ? this : other;
             Entity created =
-                    source.getType().create(level);
+                    source.getType().create(level, net.minecraft.world.entity.EntitySpawnReason.BREEDING);
             if (!(created instanceof BhBreedHorse foal)) {
                 return null;
             }

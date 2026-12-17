@@ -24,7 +24,7 @@ public class BhBreedCoatsPage extends BookPage {
         this.entityId = entityId;
     }
 
-    public static BhBreedCoatsPage fromJson(JsonObject json, HolderLookup.Provider registries) {
+    public static BhBreedCoatsPage fromJson(ResourceLocation bhEntryId, JsonObject json, HolderLookup.Provider registries) /* 1.21.4 port: + entry id */ {
         String entityId = GsonHelper.getAsString(json, "entity");
         String anchor = GsonHelper.getAsString(json, "anchor", GsonHelper.getAsString(json, "id", ""));
         BookCondition condition = json.has("condition")
@@ -53,7 +53,7 @@ public class BhBreedCoatsPage extends BookPage {
     }
 
     @Override
-    public boolean matchesQuery(String query) {
+    public boolean matchesQuery(String query, net.minecraft.world.level.Level bhLevel) /* 1.21.4 port: + Level */ {
         return entityId.toLowerCase(Locale.ROOT).contains(query);
     }
 }

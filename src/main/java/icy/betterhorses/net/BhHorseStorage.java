@@ -80,7 +80,7 @@ public final class BhHorseStorage {
         for (int i = 0; i < container.getContainerSize(); i++) {
             ItemStack stack = container.removeItemNoUpdate(i);
             if (!stack.isEmpty()) {
-                horse.spawnAtLocation(stack);
+                icy.betterhorses.net.BhDrops.drop(horse, stack);
             }
         }
     }

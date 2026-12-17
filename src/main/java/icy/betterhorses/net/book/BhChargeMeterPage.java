@@ -17,7 +17,7 @@ public class BhChargeMeterPage extends BookTextPage {
                 page.getAnchor(), page.getCondition());
     }
 
-    public static BhChargeMeterPage fromJson(JsonObject json, HolderLookup.Provider registries) {
+    public static BhChargeMeterPage fromJson(ResourceLocation bhEntryId, JsonObject json, HolderLookup.Provider registries) /* 1.21.4 port: + entry id */ {
         JsonObject compatible = json.deepCopy();
         if (!compatible.has("anchor") && compatible.has("id")) {
             compatible.add("anchor", compatible.get("id"));

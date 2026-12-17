@@ -82,11 +82,11 @@ public final class BreedAbilities implements HorseFeature {
         breedInitialized = true;
         activeBreedKey = key;
         slots.clear();
-        BreedType breed = key == null ? null : BhRegistries.breedTypeRegistry().get(key.location());
+        BreedType breed = key == null ? null : BhRegistries.breedTypeRegistry().getValue(key.location());
         if (breed != null) {
             CompoundTag tags = saved.getCompound(key.location().toString());
             for (ResourceKey<AbilityType> id : breed.abilities()) {
-                AbilityType type = BhRegistries.abilityTypeRegistry().get(id.location());
+                AbilityType type = BhRegistries.abilityTypeRegistry().getValue(id.location());
                 if (type == null) continue;
                 BreedAbility ability = type.create();
                 if (!horse.level().isClientSide()) ability.load(tags.getCompound(id.location().toString()).copy());
@@ -187,7 +187,7 @@ public final class BreedAbilities implements HorseFeature {
             ItemStack stack = chest.getItem(i);
             if (!stack.isEmpty()) {
                 chest.setItem(i, ItemStack.EMPTY);
-                horse.spawnAtLocation(stack);
+                icy.betterhorses.net.BhDrops.drop(horse, stack);
             }
         }
         chest.setChanged();

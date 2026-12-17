@@ -41,6 +41,6 @@ public abstract class AbstractChestedHorseCreativeTamingMixin extends AbstractHo
         if (!level().isClientSide()) {
             tameWithName(player);
         }
-        cir.setReturnValue(InteractionResult.sidedSuccess(level().isClientSide()));
+        cir.setReturnValue((level().isClientSide() ? InteractionResult.SUCCESS : InteractionResult.SUCCESS_SERVER));
     }
 }

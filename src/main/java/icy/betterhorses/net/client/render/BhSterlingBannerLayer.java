@@ -1,5 +1,6 @@
 package icy.betterhorses.net.client.render;
 
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import icy.betterhorses.net.entity.BhBreedHorse;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.world.item.ItemStack;
@@ -7,7 +8,7 @@ import net.orcinus.galosphere.init.GDataComponents;
 
 public class BhSterlingBannerLayer<T extends BhBreedHorse> extends BhBannerLayer<T> {
 
-    public BhSterlingBannerLayer(RenderLayerParent<T, BhHorseModel<T>> parent) {
+    public BhSterlingBannerLayer(RenderLayerParent<LivingEntityRenderState, BhHorseModel<T>> parent) {
         super(parent);
     }
 

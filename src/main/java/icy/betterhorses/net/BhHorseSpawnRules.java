@@ -4,7 +4,7 @@ import icy.betterhorses.net.mixin.SpawnPlacementsAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
@@ -35,23 +35,23 @@ public final class BhHorseSpawnRules {
 
     public static boolean checkHorseLikeGroundRules(EntityType<?> type,
                                                     LevelAccessor level,
-                                                    MobSpawnType reason,
+                                                    EntitySpawnReason reason,
                                                     BlockPos pos) {
         return appliesTo(type) && checkHorseGroundRules(level, reason, pos);
     }
 
     public static boolean checkHorseSpawnRules(EntityType<Horse> type,
                                                ServerLevelAccessor level,
-                                               MobSpawnType reason,
+                                               EntitySpawnReason reason,
                                                BlockPos pos,
                                                RandomSource random) {
         return checkHorseGroundRules(level, reason, pos);
     }
 
     public static boolean checkHorseGroundRules(LevelAccessor level,
-                                                MobSpawnType reason,
+                                                EntitySpawnReason reason,
                                                 BlockPos pos) {
-        if (!MobSpawnType.ignoresLightRequirements(reason) && level.getRawBrightness(pos, 0) <= 8) {
+        if (!EntitySpawnReason.ignoresLightRequirements(reason) && level.getRawBrightness(pos, 0) <= 8) {
             return false;
         }
 

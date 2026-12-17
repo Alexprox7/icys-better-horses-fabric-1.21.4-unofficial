@@ -17,7 +17,7 @@ public abstract class EnchantmentMixin {
     private boolean bh_enchantBodyArmor(boolean matches, EquipmentSlot slot) {
         if (matches || slot != EquipmentSlot.BODY
                 || definition().supportedItems().stream().noneMatch(item -> item.value() instanceof AnimalArmorItem armor
-                        && armor.getBodyType() == AnimalArmorItem.BodyType.EQUESTRIAN)) {
+                        && ((AnimalArmorItemAccessor) armor).bh_getBodyType() == AnimalArmorItem.BodyType.EQUESTRIAN)) {
             return matches;
         }
         return definition().slots().stream().anyMatch(group -> group.test(EquipmentSlot.HEAD)

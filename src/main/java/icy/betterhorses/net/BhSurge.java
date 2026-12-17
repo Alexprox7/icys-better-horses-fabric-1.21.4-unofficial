@@ -51,7 +51,7 @@ public final class BhSurge {
     public static int slotOf(IHorseData data, ResourceKey<AbilityType> ability) {
         ResourceKey<BreedType> breedKey = data.bh_getBreedKey();
         if (breedKey == null) return -1;
-        BreedType type = BhRegistries.breedTypeRegistry().get(breedKey.location());
+        BreedType type = BhRegistries.breedTypeRegistry().getValue(breedKey.location());
         if (type == null) return -1;
         int slot = type.abilities().indexOf(ability);
         return slot >= 0 && slot < ABILITY_SLOTS ? slot : -1;

@@ -48,7 +48,7 @@ public final class BhClassLoader {
             String name = file.getPath();
             name = name.substring(name.lastIndexOf('/') + 1, name.length() - ".json".length());
             ArchetypeType arch = BhRegistries.archetypeTypeRegistry()
-                    .get(ResourceLocation.fromNamespaceAndPath(IcysBetterHorses.MOD_ID, name));
+                    .getValue(ResourceLocation.fromNamespaceAndPath(IcysBetterHorses.MOD_ID, name));
             if (arch == null) {
                 IcysBetterHorses.LOGGER.warn("[classes] {} does not name a class, skipping", file);
                 continue;

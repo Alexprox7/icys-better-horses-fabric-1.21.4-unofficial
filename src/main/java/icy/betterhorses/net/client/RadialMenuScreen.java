@@ -117,7 +117,7 @@ public class RadialMenuScreen extends Screen {
         }
         BhRegistries.commandTypeRegistry().keySet().stream().sorted(Comparator.comparing(Object::toString))
                 .forEach(id -> {
-                    CommandType type = BhRegistries.commandTypeRegistry().get(id);
+                    CommandType type = BhRegistries.commandTypeRegistry().getValue(id);
                     if (type != null && type.custom() && type.available(horse, mc.player)) {
                         ResourceKey<CommandType> key = ResourceKey.create(BhRegistries.COMMAND_TYPES, id);
                         entries.add(new Entry(key, "", CommandType.displayName(key)));

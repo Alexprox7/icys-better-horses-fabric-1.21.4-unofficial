@@ -132,7 +132,7 @@ public final class BhAbilityBadges {
             return;
         }
         if (breedKey == null) return;
-        BreedType type = BhRegistries.breedTypeRegistry().get(breedKey.location());
+        BreedType type = BhRegistries.breedTypeRegistry().getValue(breedKey.location());
         if (type == null) return;
         ResourceLocation basis = type.abilities().isEmpty() ? breedKey.location() : type.abilities().get(0).location();
 

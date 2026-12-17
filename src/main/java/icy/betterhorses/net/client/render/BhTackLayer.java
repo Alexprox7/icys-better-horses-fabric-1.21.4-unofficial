@@ -1,5 +1,6 @@
 package icy.betterhorses.net.client.render;
 
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import icy.betterhorses.net.entity.BhBreedHorse;
@@ -13,21 +14,21 @@ import net.minecraft.resources.ResourceLocation;
 import java.util.function.Function;
 import java.util.function.ToIntFunction;
 
-public class BhTackLayer<T extends BhBreedHorse> extends RenderLayer<T, BhHorseModel<T>> {
+public class BhTackLayer<T extends BhBreedHorse> extends RenderLayer<LivingEntityRenderState, BhHorseModel<T>> {
 
     private final BhHorseModel<T> adultModel;
     private final BhHorseModel<T> babyModel;
     private final Function<T, ResourceLocation> textureGetter;
     private final ToIntFunction<T> tint;
 
-    public BhTackLayer(RenderLayerParent<T, BhHorseModel<T>> parent,
+    public BhTackLayer(RenderLayerParent<LivingEntityRenderState, BhHorseModel<T>> parent,
                        BhHorseModel<T> adultModel,
                        BhHorseModel<T> babyModel,
                        Function<T, ResourceLocation> textureGetter) {
         this(parent, adultModel, babyModel, textureGetter, entity -> -1);
     }
 
-    public BhTackLayer(RenderLayerParent<T, BhHorseModel<T>> parent,
+    public BhTackLayer(RenderLayerParent<LivingEntityRenderState, BhHorseModel<T>> parent,
                        BhHorseModel<T> adultModel,
                        BhHorseModel<T> babyModel,
                        Function<T, ResourceLocation> textureGetter,
@@ -41,16 +42,17 @@ public class BhTackLayer<T extends BhBreedHorse> extends RenderLayer<T, BhHorseM
     }
 
     @Override
-    public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight,
-                       T entity, float limbSwing, float limbSwingAmount, float partialTick,
-                       float ageInTicks, float netHeadYaw, float headPitch) {
+    public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, LivingEntityRenderState bhState, float bhYRot, float bhXRot) {
+        // 1.21.4 port: the entity and partial tick come from the render state (BhRenderEntity)
+        T entity = BhRenderEntity.of(bhState);
+        if (entity == null) return;
+        float partialTick = BhRenderEntity.partialTick(bhState);
+        float ageInTicks = bhState.ageInTicks;
         ResourceLocation texture = textureGetter.apply(entity);
         if (texture == null || entity.isInvisible()) return;
 
         BhHorseModel<T> model = entity.isBaby() ? babyModel : adultModel;
-        getParentModel().copyPropertiesTo(model);
-        model.prepareMobModel(entity, limbSwing, limbSwingAmount, partialTick);
-        model.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+        model.setupAnim(bhState); // 1.21.4 port: copyPropertiesTo/prepareMobModel are gone, the state carries all
 
         float opacity = BhMountedHorseVisibility.currentOpacity();
         if (opacity <= 0.01F) return;
@@ -60,6 +62,6 @@ public class BhTackLayer<T extends BhBreedHorse> extends RenderLayer<T, BhHorseM
         VertexConsumer consumer = buffer.getBuffer(renderType);
         int color = BhMountedHorseVisibility.applyOpacity(tint.applyAsInt(entity), opacity);
         model.renderToBuffer(poseStack, consumer, packedLight,
-                LivingEntityRenderer.getOverlayCoords(entity, 0.0F), color);
+                LivingEntityRenderer.getOverlayCoords(bhState, 0.0F), color);
     }
 }

@@ -43,7 +43,8 @@
     "RepairItemRecipeMixin",
     "TrottingWagonsHitchMixin",
     "TrottingWagonsFloatMixin",
-    "VehicleStepMixin"
+    "VehicleStepMixin",
+    "AnimalArmorItemAccessor"
   ],
   "client": [
     "AbstractContainerScreenAccessor",
@@ -63,7 +64,9 @@
     "GameRendererMixin",
     "LevelRendererMixin",
     "MountFacingMixin",
-    "SiegeTowRenderMixin"
+    "SiegeTowRenderMixin",
+    "EntityRenderStateMixin",
+    "EntityRendererExtractMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -96,7 +96,7 @@ public record BhBreedData(ArchetypeType archetype, int chestRows, int bondedChes
     }
 
     private static ArchetypeType resolveArchetype(ResourceKey<ArchetypeType> key) {
-        ArchetypeType type = BhRegistries.archetypeTypeRegistry().get(key.location());
+        ArchetypeType type = BhRegistries.archetypeTypeRegistry().getValue(key.location());
         return type != null ? type : BhContent.NONE.value();
     }
 }

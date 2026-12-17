@@ -1,5 +1,6 @@
 package icy.betterhorses.net.client.render;
 
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import icy.betterhorses.net.IHorseData;
@@ -12,12 +13,12 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-public class BhBannerLayer<T extends BhBreedHorse> extends RenderLayer<T, BhHorseModel<T>> {
+public class BhBannerLayer<T extends BhBreedHorse> extends RenderLayer<LivingEntityRenderState, BhHorseModel<T>> {
 
     private final float y;
     private final float z;
 
-    public BhBannerLayer(RenderLayerParent<T, BhHorseModel<T>> parent) {
+    public BhBannerLayer(RenderLayerParent<LivingEntityRenderState, BhHorseModel<T>> parent) {
         super(parent);
         float[] box = {Float.MAX_VALUE, Float.MAX_VALUE, -Float.MAX_VALUE};
         parent.getModel().bh_getBody().visit(new PoseStack(), (pose, path, index, cube) -> {
@@ -35,9 +36,12 @@ public class BhBannerLayer<T extends BhBreedHorse> extends RenderLayer<T, BhHors
     }
 
     @Override
-    public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight,
-                       T entity, float limbSwing, float limbSwingAmount, float partialTick,
-                       float ageInTicks, float netHeadYaw, float headPitch) {
+    public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, LivingEntityRenderState bhState, float bhYRot, float bhXRot) {
+        // 1.21.4 port: the entity and partial tick come from the render state (BhRenderEntity)
+        T entity = BhRenderEntity.of(bhState);
+        if (entity == null) return;
+        float partialTick = BhRenderEntity.partialTick(bhState);
+        float ageInTicks = bhState.ageInTicks;
         if (entity.isInvisible() || BhMountedHorseVisibility.currentOpacity() < 1.0F) return;
         ItemStack armor = entity.getBodyArmorItem();
         if (armor.isEmpty()) return;

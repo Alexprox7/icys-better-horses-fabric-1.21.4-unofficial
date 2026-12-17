@@ -36,12 +36,8 @@ public final class ModItems {
             new Item(itemProperties("canister")));
 
     public static final Item HORSE_STABILIZER = register("horse_stabilizer_gear",
-            new Item(itemProperties("horse_stabilizer_gear").durability(2400)) {
-                @Override
-                public boolean isValidRepairItem(ItemStack stack, ItemStack repairCandidate) {
-                    return repairCandidate.is(CANISTER);
-                }
-            });
+            // 1.21.4 port: isValidRepairItem -> Item.Properties.repairable
+            new Item(itemProperties("horse_stabilizer_gear").durability(2400).repairable(CANISTER)));
 
     public static final Item HORSE_CART = register("horse_cart_gear",
             new HorseCartItem(itemProperties("horse_cart_gear").stacksTo(1)));
@@ -50,63 +46,63 @@ public final class ModItems {
             new Item(itemProperties("wheel")));
 
     public static final Item ICELANDIC_HORSE_SPAWN_EGG = register("icelandic_horse_spawn_egg",
-            new SpawnEggItem(ModEntities.ICELANDIC_HORSE, 0xB49A80, 0xEEE3D1,
+            new SpawnEggItem(ModEntities.ICELANDIC_HORSE,
                     itemProperties("icelandic_horse_spawn_egg")));
 
     public static final Item FRIESIAN_HORSE_SPAWN_EGG = register("friesian_horse_spawn_egg",
-            new SpawnEggItem(ModEntities.FRIESIAN_HORSE, 0x252525, 0x151515,
+            new SpawnEggItem(ModEntities.FRIESIAN_HORSE,
                     itemProperties("friesian_horse_spawn_egg")));
 
     public static final Item HAFLINGER_HORSE_SPAWN_EGG = register("haflinger_horse_spawn_egg",
-            new SpawnEggItem(ModEntities.HAFLINGER_HORSE, 0xC78A43, 0xEBD0A4,
+            new SpawnEggItem(ModEntities.HAFLINGER_HORSE,
                     itemProperties("haflinger_horse_spawn_egg")));
 
     public static final Item APPALOOSA_HORSE_SPAWN_EGG = register("appaloosa_horse_spawn_egg",
-            new SpawnEggItem(ModEntities.APPALOOSA_HORSE, 0xA88A69, 0xE8E1D7,
+            new SpawnEggItem(ModEntities.APPALOOSA_HORSE,
                     itemProperties("appaloosa_horse_spawn_egg")));
 
     public static final Item THOROUGHBRED_HORSE_SPAWN_EGG = register("thoroughbred_horse_spawn_egg",
-            new SpawnEggItem(ModEntities.THOROUGHBRED_HORSE, 0x69452F, 0x211713,
+            new SpawnEggItem(ModEntities.THOROUGHBRED_HORSE,
                     itemProperties("thoroughbred_horse_spawn_egg")));
 
     public static final Item AMERICAN_PAINT_HORSE_SPAWN_EGG = register("american_paint_horse_spawn_egg",
-            new SpawnEggItem(ModEntities.AMERICAN_PAINT_HORSE, 0xF1EDE4, 0x553A2C,
+            new SpawnEggItem(ModEntities.AMERICAN_PAINT_HORSE,
                     itemProperties("american_paint_horse_spawn_egg")));
 
     public static final Item ANDALUSIAN_HORSE_SPAWN_EGG = register("andalusian_horse_spawn_egg",
-            new SpawnEggItem(ModEntities.ANDALUSIAN_HORSE, 0xA9A9A9, 0x555555,
+            new SpawnEggItem(ModEntities.ANDALUSIAN_HORSE,
                     itemProperties("andalusian_horse_spawn_egg")));
 
     public static final Item MUSTANG_HORSE_SPAWN_EGG = register("mustang_horse_spawn_egg",
-            new SpawnEggItem(ModEntities.MUSTANG_HORSE, 0x8B674B, 0x35261D,
+            new SpawnEggItem(ModEntities.MUSTANG_HORSE,
                     itemProperties("mustang_horse_spawn_egg")));
 
     public static final Item QUARTER_HORSE_SPAWN_EGG = register("quarter_horse_spawn_egg",
-            new SpawnEggItem(ModEntities.QUARTER_HORSE, 0xB5783F, 0xE8C58E,
+            new SpawnEggItem(ModEntities.QUARTER_HORSE,
                     itemProperties("quarter_horse_spawn_egg")));
 
     public static final Item ARABIAN_HORSE_SPAWN_EGG = register("arabian_horse_spawn_egg",
-            new SpawnEggItem(ModEntities.ARABIAN_HORSE, 0xD6D1C9, 0x77716C,
+            new SpawnEggItem(ModEntities.ARABIAN_HORSE,
                     itemProperties("arabian_horse_spawn_egg")));
 
     public static final Item MORGAN_HORSE_SPAWN_EGG = register("morgan_horse_spawn_egg",
-            new SpawnEggItem(ModEntities.MORGAN_HORSE, 0x6B3D24, 0x21130D,
+            new SpawnEggItem(ModEntities.MORGAN_HORSE,
                     itemProperties("morgan_horse_spawn_egg")));
 
     public static final Item PERCHERON_HORSE_SPAWN_EGG = register("percheron_horse_spawn_egg",
-            new SpawnEggItem(ModEntities.PERCHERON_HORSE, 0xB6B6B6, 0x555555,
+            new SpawnEggItem(ModEntities.PERCHERON_HORSE,
                     itemProperties("percheron_horse_spawn_egg")));
 
     public static final Item SHIRE_HORSE_SPAWN_EGG = register("shire_horse_spawn_egg",
-            new SpawnEggItem(ModEntities.SHIRE_HORSE, 0x3D322C, 0xE9E2D6,
+            new SpawnEggItem(ModEntities.SHIRE_HORSE,
                     itemProperties("shire_horse_spawn_egg")));
 
     public static final Item BELGIAN_HORSE_SPAWN_EGG = register("belgian_horse_spawn_egg",
-            new SpawnEggItem(ModEntities.BELGIAN_HORSE, 0xB8793F, 0xE7C393,
+            new SpawnEggItem(ModEntities.BELGIAN_HORSE,
                     itemProperties("belgian_horse_spawn_egg")));
 
     public static final Item CLYDESDALE_HORSE_SPAWN_EGG = register("clydesdale_horse_spawn_egg",
-            new SpawnEggItem(ModEntities.CLYDESDALE_HORSE, 0x6E4937, 0xF2EFE8,
+            new SpawnEggItem(ModEntities.CLYDESDALE_HORSE,
                     itemProperties("clydesdale_horse_spawn_egg")));
 
     public static final List<Item> BREED_SPAWN_EGGS = List.of(
@@ -152,7 +148,7 @@ public final class ModItems {
     }
 
     private static Item.Properties itemProperties(String path) {
-        return new Item.Properties();
+        return new Item.Properties().setId(itemKey(path)); // 1.21.4 port: items need their id before construction
     }
 
     private static ResourceKey<Item> itemKey(String path) {

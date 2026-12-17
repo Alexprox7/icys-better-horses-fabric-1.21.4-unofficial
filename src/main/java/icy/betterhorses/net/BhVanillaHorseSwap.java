@@ -44,7 +44,7 @@ public final class BhVanillaHorseSwap {
             entityType = ModEntities.forBreed(breedKey);
             if (entityType == null) return false;
         }
-        if (!(entityType.create(level) instanceof BhBreedHorse swap)) return false;
+        if (!(entityType.create(level, net.minecraft.world.entity.EntitySpawnReason.CONVERSION) instanceof BhBreedHorse swap)) return false;
 
         CompoundTag tag = horse.saveWithoutId(new CompoundTag());
         if (restored != null) {

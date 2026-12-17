@@ -19,7 +19,7 @@ public class BhCartModelsPage extends BookPage {
         super(anchor, condition);
     }
 
-    public static BhCartModelsPage fromJson(JsonObject json, HolderLookup.Provider registries) {
+    public static BhCartModelsPage fromJson(ResourceLocation bhEntryId, JsonObject json, HolderLookup.Provider registries) /* 1.21.4 port: + entry id */ {
         String anchor = GsonHelper.getAsString(json, "anchor", GsonHelper.getAsString(json, "id", ""));
         BookCondition condition = json.has("condition")
                 ? BookCondition.fromJson(ID, json.getAsJsonObject("condition"), registries)
@@ -42,7 +42,7 @@ public class BhCartModelsPage extends BookPage {
     }
 
     @Override
-    public boolean matchesQuery(String query) {
+    public boolean matchesQuery(String query, net.minecraft.world.level.Level bhLevel) /* 1.21.4 port: + Level */ {
         return "cart".contains(query);
     }
 }

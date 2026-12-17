@@ -126,7 +126,7 @@ public final class ModEntities {
                     .build(key("clydesdale_horse")));
 
     public static @Nullable EntityType<? extends BhBreedHorse> forBreed(ResourceKey<BreedType> breedKey) {
-        BreedType type = BhRegistries.breedTypeRegistry().get(breedKey.location());
+        BreedType type = BhRegistries.breedTypeRegistry().getValue(breedKey.location());
         if (type == null) return null;
         EntityType<?> entityType = BuiltInRegistries.ENTITY_TYPE.getOptional(type.entityType().location()).orElse(null);
         if (entityType == null) return null;
@@ -191,8 +191,10 @@ public final class ModEntities {
         return type;
     }
 
-    private static String key(String path) {
-        return ResourceLocation.fromNamespaceAndPath(IcysBetterHorses.MOD_ID, path).toString();
+    private static ResourceKey<EntityType<?>> key(String path) {
+        // 1.21.4 port: EntityType.Builder.build takes a ResourceKey
+        return ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE,
+                ResourceLocation.fromNamespaceAndPath(IcysBetterHorses.MOD_ID, path));
     }
 
     private ModEntities() {}

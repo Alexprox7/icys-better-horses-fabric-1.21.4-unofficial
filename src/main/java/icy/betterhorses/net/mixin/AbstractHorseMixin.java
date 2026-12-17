@@ -127,7 +127,7 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -748,7 +748,7 @@ public abstract class AbstractHorseMixin extends Animal implements IHorseData, I
         if (bh_cartChestContainer != null) {
             BhHorseStorage.dropContainerContents(self, serverLevel, bh_cartChestContainer);
         }
-        self.spawnAtLocation(chest);
+        icy.betterhorses.net.BhDrops.drop(self, chest);
     }
 
     @Override
@@ -775,7 +775,7 @@ public abstract class AbstractHorseMixin extends Animal implements IHorseData, I
         }
         ItemStack hoe = bh_cartPlow;
         bh_setCartPlough(ItemStack.EMPTY);
-        self.spawnAtLocation(hoe);
+        icy.betterhorses.net.BhDrops.drop(self, hoe);
     }
 
     @Override
@@ -961,7 +961,7 @@ public abstract class AbstractHorseMixin extends Animal implements IHorseData, I
     @Inject(method = "finalizeSpawn", at = @At("TAIL"))
     private void bh_assignTraitsOnSpawn(ServerLevelAccessor level,
                                         DifficultyInstance difficulty,
-                                        MobSpawnType reason,
+                                        EntitySpawnReason reason,
                                         @Nullable SpawnGroupData groupData,
                                         CallbackInfoReturnable<SpawnGroupData> cir) {
         AbstractHorse self = (AbstractHorse) (Object) this;
@@ -1318,9 +1318,9 @@ public abstract class AbstractHorseMixin extends Animal implements IHorseData, I
         cir.setReturnValue(BhGears.riddenSpeed(bh_gear, cir.getReturnValueF()));
     }
 
-    @Inject(method = "hurt", at = @At("RETURN"))
+    @Inject(method = "hurtServer", at = @At("RETURN")) // 1.21.4 port: hurt -> hurtServer
     private void bh_neighWhenHurt(
-            DamageSource source,
+            net.minecraft.server.level.ServerLevel bhLevel, DamageSource source,
             float amount,
             CallbackInfoReturnable<Boolean> cir) {
         AbstractHorse self = (AbstractHorse) (Object) this;
@@ -1374,9 +1374,9 @@ public abstract class AbstractHorseMixin extends Animal implements IHorseData, I
         return command == HorseCommand.WANDER || command == HorseCommand.STAY;
     }
 
-    @Inject(method = "hurt", at = @At("RETURN"))
+    @Inject(method = "hurtServer", at = @At("RETURN")) // 1.21.4 port: hurt -> hurtServer
     private void bh_stopGrazingWhenHurt(
-            DamageSource source,
+            net.minecraft.server.level.ServerLevel bhLevel, DamageSource source,
             float amount,
             CallbackInfoReturnable<Boolean> cir) {
         if (cir.getReturnValueZ()) {
@@ -1386,8 +1386,8 @@ public abstract class AbstractHorseMixin extends Animal implements IHorseData, I
         }
     }
 
-    @Inject(method = "hurt", at = @At("RETURN"))
-    private void bh_loseBondWhenOwnerHits(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
+    @Inject(method = "hurtServer", at = @At("RETURN")) // 1.21.4 port: hurt -> hurtServer
+    private void bh_loseBondWhenOwnerHits(net.minecraft.server.level.ServerLevel bhLevel, DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
         AbstractHorse self = (AbstractHorse) (Object) this;
         if (!cir.getReturnValueZ() || !bh_ours() || self.level().isClientSide()) return;
         if (source.getEntity() instanceof Player player && player.getUUID().equals(this.bh_getOwner())

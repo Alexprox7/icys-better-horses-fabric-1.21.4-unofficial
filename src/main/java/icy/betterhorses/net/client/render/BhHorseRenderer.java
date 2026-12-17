@@ -1,5 +1,6 @@
 package icy.betterhorses.net.client.render;
 
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import icy.betterhorses.net.BhConfig;
 import com.mojang.blaze3d.vertex.PoseStack;
 import icy.betterhorses.net.entity.BhBreedHorse;
@@ -33,7 +34,7 @@ import net.minecraft.world.item.component.DyedItemColor;
 
 import java.util.function.Function;
 
-public class BhHorseRenderer<T extends BhBreedHorse> extends MobRenderer<T, BhHorseModel<T>> {
+public class BhHorseRenderer<T extends BhBreedHorse> extends MobRenderer<T, LivingEntityRenderState, BhHorseModel<T>> {
 
     private final BhHorseModel<T> adultModel;
     private final BhHorseModel<T> babyModel;
@@ -48,10 +49,10 @@ public class BhHorseRenderer<T extends BhBreedHorse> extends MobRenderer<T, BhHo
         this.babyModel = babyModel;
         addLayer(new RenderLayer<>(this) {
             @Override
-            public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T entity,
-                               float limbSwing, float limbSwingAmount, float partialTick,
-                               float ageInTicks, float netHeadYaw, float headPitch) {
-                kickHoofDust(entity, poseStack, partialTick);
+            public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight,
+                               LivingEntityRenderState state, float yRot, float xRot) { // 1.21.4 port: render state
+                T entity = BhRenderEntity.of(state);
+                if (entity != null) kickHoofDust(entity, poseStack, BhRenderEntity.partialTick(state));
             }
         });
     }
@@ -107,11 +108,18 @@ public class BhHorseRenderer<T extends BhBreedHorse> extends MobRenderer<T, BhHo
     }
 
     @Override
-    public void render(T entity, float entityYaw, float partialTick,
+    public LivingEntityRenderState createRenderState() { // 1.21.4 port
+        return new LivingEntityRenderState();
+    }
+
+    @Override
+    public void render(LivingEntityRenderState state, // 1.21.4 port: render state (entity via BhRenderEntity)
                        PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
-        model = entity.isBaby() ? babyModel : adultModel;
+        T entity = BhRenderEntity.of(state);
+        float partialTick = BhRenderEntity.partialTick(state);
+        model = state.isBaby ? babyModel : adultModel;
         originInverse.set(poseStack.last().pose()).invert();
-        super.render(entity, entityYaw, partialTick, poseStack, buffer, packedLight);
+        super.render(state, poseStack, buffer, packedLight);
         if (IHorseData.of(entity).bh_hasCartGear() && entity.getControllingPassenger() != null) {
             BhCartReins.render(entity, partialTick, poseStack, buffer);
         }
@@ -167,7 +175,7 @@ public class BhHorseRenderer<T extends BhBreedHorse> extends MobRenderer<T, BhHo
     private static final double HOOF_DUST_SPREAD = 0.02D;
 
     @Override
-    public ResourceLocation getTextureLocation(T entity) {
-        return BhNamedCoats.coat(entity);
+    public ResourceLocation getTextureLocation(LivingEntityRenderState state) { // 1.21.4 port: render state
+        return BhNamedCoats.coat(BhRenderEntity.<T>of(state));
     }
 }

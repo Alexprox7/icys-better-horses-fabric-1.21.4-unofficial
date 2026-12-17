@@ -59,12 +59,12 @@ public final class HorsePreviewCache {
 
         ResourceLocation typeId = ResourceLocation.tryParse(entry.entityTypeId());
         if (typeId == null) return null;
-        EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(typeId);
+        EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getValue(typeId);
         if (type == null) return null;
 
         Entity raw;
         try {
-            raw = type.create(minecraft.level);
+            raw = type.create(minecraft.level, net.minecraft.world.entity.EntitySpawnReason.LOAD);
         } catch (Exception e) {
             IcysBetterHorses.LOGGER.warn("[manage] could not build a preview for {}: {}",
                     entry.entityTypeId(), e.toString());

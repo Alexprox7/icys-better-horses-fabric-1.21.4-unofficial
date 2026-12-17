@@ -322,7 +322,7 @@ public final class BhConfig {
                 IcysBetterHorses.LOGGER.warn("Breeding food '{}' is not an item, skipping it", raw);
                 continue;
             }
-            out.add(BuiltInRegistries.ITEM.get(id));
+            out.add(BuiltInRegistries.ITEM.getValue(id));
         }
         return Set.copyOf(out);
     }

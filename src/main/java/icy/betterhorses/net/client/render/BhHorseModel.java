@@ -17,7 +17,8 @@ import org.joml.Vector3f;
 import java.util.List;
 import java.util.Map;
 
-public abstract class BhHorseModel<T extends BhBreedHorse> extends EntityModel<T>
+// 1.21.4 port: models take a render state; T only types the entity carried by it (BhRenderEntity)
+public abstract class BhHorseModel<T extends BhBreedHorse> extends EntityModel<net.minecraft.client.renderer.entity.state.LivingEntityRenderState>
         implements BhHorseModelAccess {
 
     private final ModelPart body;
@@ -178,6 +179,7 @@ public abstract class BhHorseModel<T extends BhBreedHorse> extends EntityModel<T
     }
 
     protected BhHorseModel(ModelPart root) {
+        super(root); // 1.21.4 port: Model owns the root part and renders it
         this.body = childOrEmpty(root, "body");
         this.neck = childOrEmpty(this.body, "neck2");
         this.head = childOrEmpty(this.neck, "head2");
@@ -247,15 +249,7 @@ public abstract class BhHorseModel<T extends BhBreedHorse> extends EntityModel<T
         return this.body;
     }
 
-    public ModelPart root() {
-        return rootPart;
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer consumer,
-                               int packedLight, int packedOverlay, int color) {
-        rootPart.render(poseStack, consumer, packedLight, packedOverlay, color);
-    }
+    // 1.21.4 port: root() and renderToBuffer() are final in Model and do the same (render the root part)
 
     public void bhHoofBottoms(PoseStack poseStack, Vector3f[] out) {
         for (int i = 0; i < legs.length; i++) {
@@ -323,14 +317,18 @@ public abstract class BhHorseModel<T extends BhBreedHorse> extends EntityModel<T
     private static final float PIVOT_FRONT_DEG = 11.0F;
     private static final float PIVOT_BACK_DEG = 5.0F;
 
+    // 1.21.4 port: prepareMobModel + setupAnim(entity, ...) -> setupAnim(state); same inputs, read from the state
     @Override
-    public void prepareMobModel(T entity, float limbSwing, float limbSwingAmount, float partialTick) {
-        this.partialTick = partialTick;
+    public void setupAnim(net.minecraft.client.renderer.entity.state.LivingEntityRenderState renderState) {
+        T entity = BhRenderEntity.of(renderState);
+        if (entity == null) return;
+        this.partialTick = BhRenderEntity.partialTick(renderState);
+        bhSetupAnim(entity, renderState.walkAnimationPos, renderState.walkAnimationSpeed,
+                renderState.ageInTicks, renderState.yRot, renderState.xRot);
     }
 
-    @Override
-    public void setupAnim(T entity, float limbSwing, float limbSwingAmount,
-                          float ageInTicks, float netHeadYaw, float headPitch) {
+    private void bhSetupAnim(T entity, float limbSwing, float limbSwingAmount,
+                             float ageInTicks, float netHeadYaw, float headPitch) {
         BhHorseRenderState state = BhHorseRenderState.forEntity(BhHorseRenderState.renderId(entity.getId()));
         state.ageInTicks = ageInTicks;
         state.walkAnimationPos = limbSwing;

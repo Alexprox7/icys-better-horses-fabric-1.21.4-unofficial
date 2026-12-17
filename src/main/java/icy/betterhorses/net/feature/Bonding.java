@@ -187,7 +187,7 @@ public final class Bonding implements HorseFeature {
     private ResourceLocation treat(AbstractHorse horse) {
         if (treat == null) {
             List<Item> pool = new ArrayList<>(List.of(TREATS));
-            BuiltInRegistries.ITEM.getTag(SNACKS).ifPresent(set -> set.stream().map(Holder::value).forEach(pool::add));
+            BuiltInRegistries.ITEM.get(SNACKS).ifPresent(set -> set.stream().map(Holder::value).forEach(pool::add));
             treat = BuiltInRegistries.ITEM.getKey(pool.get(horse.getRandom().nextInt(pool.size())));
         }
         return treat;

@@ -22,7 +22,7 @@ public abstract class AnvilMenuMixin extends ItemCombinerMenu {
     @Shadow @Final private DataSlot cost;
 
     protected AnvilMenuMixin(MenuType<?> type, int id, Inventory inventory, ContainerLevelAccess access) {
-        super(type, id, inventory, access);
+        super(type, id, inventory, access, null); // 1.21.4 port: never called (mixin)
     }
 
     @Inject(method = "createResult", at = @At("TAIL"))

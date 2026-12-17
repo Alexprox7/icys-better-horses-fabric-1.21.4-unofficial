@@ -29,11 +29,11 @@ public abstract class EntityRenderDispatcherRiderMixin {
 
     @Unique private static final ArrayDeque<Boolean> BH_PUSHED = new ArrayDeque<>();
 
-    @Inject(method = "render(Lnet/minecraft/world/entity/Entity;DDDFFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/EntityRenderer;render(Lnet/minecraft/world/entity/Entity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V"))
-    private void bh_offsetRiderToSaddle(Entity rendered, double x, double y, double z, float yaw, float partialTicks,
+    @Inject(method = "render(Lnet/minecraft/world/entity/Entity;DDDFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/renderer/entity/EntityRenderer;)V",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/EntityRenderer;render(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V"))
+    private void bh_offsetRiderToSaddle(Entity rendered, double x, double y, double z, float partialTicks, // 1.21.4 port: no yaw, + renderer
                                         PoseStack poseStack, MultiBufferSource bufferSource, int packedLight,
-                                        CallbackInfo ci) {
+                                        net.minecraft.client.renderer.entity.EntityRenderer<?, ?> renderer, CallbackInfo ci) {
         if (!(rendered instanceof LivingEntity entity)) {
             BH_PUSHED.push(Boolean.FALSE);
             return;
@@ -93,12 +93,12 @@ public abstract class EntityRenderDispatcherRiderMixin {
         poseStack.mulPose(Axis.YP.rotationDegrees(horseYaw - 180.0F));
     }
 
-    @Inject(method = "render(Lnet/minecraft/world/entity/Entity;DDDFFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/EntityRenderer;render(Lnet/minecraft/world/entity/Entity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
+    @Inject(method = "render(Lnet/minecraft/world/entity/Entity;DDDFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/renderer/entity/EntityRenderer;)V",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/EntityRenderer;render(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
                     shift = At.Shift.AFTER))
-    private void bh_restoreRiderPose(Entity rendered, double x, double y, double z, float yaw, float partialTicks,
-                                     PoseStack poseStack, MultiBufferSource bufferSource, int packedLight,
-                                     CallbackInfo ci) {
+    private void bh_restoreRiderPose(Entity rendered, double x, double y, double z, float partialTicks, // 1.21.4 port: no yaw, + renderer
+                                        PoseStack poseStack, MultiBufferSource bufferSource, int packedLight,
+                                        net.minecraft.client.renderer.entity.EntityRenderer<?, ?> renderer, CallbackInfo ci) {
         if (!BH_PUSHED.isEmpty() && BH_PUSHED.pop()) {
             poseStack.popPose();
         }

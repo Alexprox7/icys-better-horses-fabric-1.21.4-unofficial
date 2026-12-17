@@ -265,7 +265,7 @@ public class IcysBetterHorses implements ModInitializer {
     public static void handleRadialCommand(ServerPlayer player, int horseId,
                                            ResourceKey<CommandType> command, String abilityId) {
         if (command == null) return;
-        CommandType type = BhRegistries.commandTypeRegistry().get(command.location());
+        CommandType type = BhRegistries.commandTypeRegistry().getValue(command.location());
         if (type == null) return;
         AbstractHorse horse = findCommandHorse(player, horseId, 12.0);
         if (horse == null) return;

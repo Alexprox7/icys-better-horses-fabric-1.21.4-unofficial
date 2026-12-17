@@ -51,7 +51,7 @@ public record BreedDataPayload(List<Entry> entries, List<ClassSpeed> classes) im
         ArchetypeType.resetSpeeds();
         for (ClassSpeed speed : classes) {
             ResourceLocation id = ResourceLocation.tryParse(speed.archetype());
-            ArchetypeType arch = id != null ? BhRegistries.archetypeTypeRegistry().get(id) : null;
+            ArchetypeType arch = id != null ? BhRegistries.archetypeTypeRegistry().getValue(id) : null;
             if (arch != null && speed.low() <= speed.high()) {
                 arch.setSpeed(speed.low(), speed.high());
             }
@@ -65,7 +65,7 @@ public record BreedDataPayload(List<Entry> entries, List<ClassSpeed> classes) im
             BhBreedData fallback = BhBreedData.builtIn(breedId);
             ResourceLocation archetypeId = ResourceLocation.tryParse(entry.archetype());
             ArchetypeType arch = archetypeId != null
-                    ? BhRegistries.archetypeTypeRegistry().get(archetypeId)
+                    ? BhRegistries.archetypeTypeRegistry().getValue(archetypeId)
                     : null;
             if (arch == null) {
                 arch = fallback != null ? fallback.archetype() : BhContent.NONE.value();

@@ -36,8 +36,8 @@ public abstract class VehicleStepMixin {
         if (!BhHorseKind.managed(horse)) {
             return;
         }
-        double missX = packet.getX() - horse.getX();
-        double missZ = packet.getZ() - horse.getZ();
+        double missX = packet.position().x - horse.getX();
+        double missZ = packet.position().z - horse.getZ();
         double miss = missX * missX + missZ * missZ;
         if (miss <= 0.0625D) {
             return;
@@ -50,8 +50,8 @@ public abstract class VehicleStepMixin {
         horse.setPos(x, y, z);
         horse.setOnGround(true);
         move.call(horse, type, new Vec3(want.x, Math.min(want.y, -0.08D), want.z));
-        double retryX = packet.getX() - horse.getX();
-        double retryZ = packet.getZ() - horse.getZ();
+        double retryX = packet.position().x - horse.getX();
+        double retryZ = packet.position().z - horse.getZ();
         if (retryX * retryX + retryZ * retryZ >= miss) {
             horse.setPos(fx, fy, fz);
             horse.setOnGround(grounded);

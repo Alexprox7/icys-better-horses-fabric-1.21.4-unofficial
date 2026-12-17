@@ -30,7 +30,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -338,14 +338,14 @@ public final class BhHorseCommands {
 
         EntityType<? extends BhBreedHorse> type = ModEntities.forBreed(breedKey);
         ServerLevel level = source.getLevel();
-        BhBreedHorse horse = type == null ? null : type.create(level);
+        BhBreedHorse horse = type == null ? null : type.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
         if (horse == null) {
             throw CANT_SPAWN.create();
         }
         Vec3 pos = source.getPosition();
         horse.moveTo(pos.x, pos.y, pos.z, source.getRotation().y, 0.0F);
         horse.finalizeSpawn(level, level.getCurrentDifficultyAt(horse.blockPosition()),
-                MobSpawnType.COMMAND, null);
+                EntitySpawnReason.COMMAND, null);
 
         BreedCoatSet coats = horse.bhCoatSet();
         String coat = picked.getOrDefault("coat", RANDOM);
@@ -455,7 +455,7 @@ public final class BhHorseCommands {
     }
 
     private static int listCoats(CommandContext<CommandSourceStack> context, ResourceKey<BreedType> breedKey) {
-        BreedType type = BhRegistries.breedTypeRegistry().get(breedKey.location());
+        BreedType type = BhRegistries.breedTypeRegistry().getValue(breedKey.location());
         if (type == null) {
             return 0;
         }
@@ -588,7 +588,7 @@ public final class BhHorseCommands {
         String key = token.substring(0, eq).toLowerCase(Locale.ROOT);
         SuggestionsBuilder values = builder.createOffset(builder.getStart() + tokenStart + eq + 1);
         ResourceKey<BreedType> breedKey = breedOrNull(context);
-        BreedType type = breedKey == null ? null : BhRegistries.breedTypeRegistry().get(breedKey.location());
+        BreedType type = breedKey == null ? null : BhRegistries.breedTypeRegistry().getValue(breedKey.location());
         ArchetypeType arch = breedKey == null ? null : BhBreedData.of(breedKey).archetype();
         switch (key) {
             case "coat" -> {

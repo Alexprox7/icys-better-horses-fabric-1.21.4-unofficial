@@ -111,7 +111,7 @@ public final class HorseCartEntity extends Entity implements GeoEntity {
     private static final float CART_BREAK_DAMAGE = 40.0F;
     private static final double REAR_SEAT_SIDE = 0.45D;
     private static final double REAR_SEAT_HEIGHT = 0.75D;
-    private static final float MAX_CARGO_WIDTH = EntityType.BOAT.getWidth();
+    private static final float MAX_CARGO_WIDTH = EntityType.OAK_BOAT.getWidth() /* 1.21.4 port: BOAT split per wood */;
     private static final double BOARD_SCAN_HEIGHT = 1.6D;
     private static final int RESTORE_BOARD_TICKS = 80;
     private static final double FOLLOWER_BOARD_RANGE = 3.0D;
@@ -1135,7 +1135,7 @@ public final class HorseCartEntity extends Entity implements GeoEntity {
             return;
         }
         this.setPlough(ItemStack.EMPTY);
-        this.spawnAtLocation(hoe);
+        icy.betterhorses.net.BhDrops.drop(this, hoe);
     }
 
     private void tillGround() {
@@ -1299,10 +1299,10 @@ public final class HorseCartEntity extends Entity implements GeoEntity {
         for (int slot = 0; slot < this.placedChest.getContainerSize(); slot++) {
             ItemStack stack = this.placedChest.removeItemNoUpdate(slot);
             if (!stack.isEmpty()) {
-                this.spawnAtLocation(stack);
+                icy.betterhorses.net.BhDrops.drop(this, stack);
             }
         }
-        this.spawnAtLocation(chest);
+        icy.betterhorses.net.BhDrops.drop(this, chest);
     }
 
     public void openMenu(ServerPlayer player) {
@@ -1440,8 +1440,8 @@ public final class HorseCartEntity extends Entity implements GeoEntity {
     }
 
     @Override
-    protected AABB makeBoundingBox() {
-        return boxFor(this.type(), this.position(), this.getYRot());
+    protected AABB makeBoundingBox(Vec3 pos) { // 1.21.4 port: position is now a parameter
+        return boxFor(this.type(), pos, this.getYRot());
     }
 
     private static AABB boxFor(CartType size, Vec3 pos, float yaw) {
@@ -1491,7 +1491,12 @@ public final class HorseCartEntity extends Entity implements GeoEntity {
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
+    public boolean hurtClient(DamageSource source) { // 1.21.4 port: client half of the old hurt()
+        return this.isPlaced() && !this.isRemoved();
+    }
+
+    @Override
+    public boolean hurtServer(ServerLevel bhLevel, DamageSource source, float amount) { // 1.21.4 port: hurt -> hurtServer
         if (!this.isPlaced() || this.isRemoved()) {
             return false;
         }
@@ -1510,7 +1515,7 @@ public final class HorseCartEntity extends Entity implements GeoEntity {
         this.dropChest();
         this.dropPlough();
         if (dropCart) {
-            this.spawnAtLocation(this.placedCart.isEmpty()
+            icy.betterhorses.net.BhDrops.drop(this, this.placedCart.isEmpty()
                     ? new ItemStack(ModItems.HORSE_CART) : this.placedCart.copy());
         }
         this.playSound(SoundEvents.WOOD_BREAK, 1.0F, 1.0F);

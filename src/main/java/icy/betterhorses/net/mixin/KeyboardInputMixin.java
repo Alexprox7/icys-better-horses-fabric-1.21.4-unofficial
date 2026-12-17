@@ -7,7 +7,7 @@ import icy.betterhorses.net.client.HorseGearController;
 import icy.betterhorses.net.client.HorseFreeLookController;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.player.Input;
+import net.minecraft.client.player.ClientInput;
 import net.minecraft.client.player.KeyboardInput;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.Entity;
@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(KeyboardInput.class)
-public abstract class KeyboardInputMixin extends Input {
+public abstract class KeyboardInputMixin extends ClientInput {
 
     @Inject(method = "tick(ZF)V", at = @At("TAIL"))
     private void bh_applyHorseAutodrive(boolean sneaking, float sneakingSpeedMultiplier, CallbackInfo ci) {
