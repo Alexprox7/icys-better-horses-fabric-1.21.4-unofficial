@@ -136,6 +136,11 @@ public abstract class BhBreedHorse extends Horse implements BhBreedEntity {
     }
 
     public void bhConvertFrom(AbstractHorse from) {
+        // Vanilla Perfected port: PowerKeys' summoned special mount keeps its own stats (already copied with its NBT)
+        if (from.getTags().contains("pk_special_mount")) {
+            bhSetCoat(bhCoatSet().roll(this.random));
+            return;
+        }
         ArchetypeType arch = bhArchetype();
         setBase(Attributes.MAX_HEALTH,
                 arch.clampHealth(from.getAttributeBaseValue(Attributes.MAX_HEALTH)));
