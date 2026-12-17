@@ -16,3 +16,4 @@ tools/
 *.hprof
 
 run-prod/
+dev-libs/

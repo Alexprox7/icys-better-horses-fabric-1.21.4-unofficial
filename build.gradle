@@ -25,6 +25,8 @@ dependencies {
     // 1.21.4 port: optional compat, compile only (not in the modpack)
     modCompileOnly "maven.modrinth:galosphere:GyurVEVi"
     modImplementation "maven.modrinth:modonomicon:${project.modonomicon_version_id}"
+    // dev only: Loom does not load the libraries nested in the Modonomicon jar (extracted into dev-libs/)
+    localRuntime fileTree(dir: "dev-libs", include: "*.jar")
     // 1.21.4 port: Modonomicon runtime libraries
     runtimeOnly "org.openjdk.nashorn:nashorn-core:15.4"
     runtimeOnly "com.electronwill.night-config:core:3.8.0"
@@ -60,4 +62,27 @@ jar { from('LICENSE') { rename { "${it}_icys-better-horses" } } }
 tasks.register("runProductionModpackClient", net.fabricmc.loom.task.prod.ClientProductionRunTask) {
     runDir = file("run-prod")
     outputs.upToDateWhen { false } // always launch
+}
+
+// TEST-ONLY: automatic client tests (source set "gametest", never in the mod jar): ./gradlew runClientGameTest
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "icys_better_horses_test"
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = false
+    }
+}
+// TEST-ONLY: game tests remapped to intermediary for the modpack copy (prepare-prod.sh -t build/libs/*-gametest.jar)
+def gametestDevJar = tasks.register('gametestDevJar', Jar) {
+    from sourceSets.gametest.output
+    archiveClassifier = 'gametest-dev'
+}
+tasks.register('remapGametestJar', net.fabricmc.loom.task.RemapJarTask) {
+    dependsOn gametestDevJar
+    inputFile = gametestDevJar.flatMap { it.archiveFile }
+    archiveClassifier = 'gametest'
+    addNestedDependencies = false
+    classpath.from(sourceSets.main.output)
 }
