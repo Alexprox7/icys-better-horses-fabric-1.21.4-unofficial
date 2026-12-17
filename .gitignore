@@ -1,0 +1,16 @@
+.gradle/
+.idea/
+build/
+run/
+out/
+*.iml
+
+.DS_Store
+Thumbs.db
+
+blockbench/
+tools/
+*.bbmodel
+
+*.log
+*.hprof
