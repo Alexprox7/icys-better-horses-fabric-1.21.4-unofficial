@@ -28,7 +28,9 @@ public enum BhFeature {
     HORSE_KICK("horse_kick", true),
     HORSE_DEFEND("horse_defend", true),
     HORSE_SPOOK("horse_spook", true),
-    HORSE_PVP("horse_pvp", true);
+    HORSE_PVP("horse_pvp", true),
+    // Vanilla Perfected port: off = ridden horses swim as the rest of the modpack makes them (HorseBuff, Horseman)
+    ICY_SWIMMING("icy_swimming", false, false);
 
     private static final Map<String, BhFeature> BY_KEY = new HashMap<>();
 

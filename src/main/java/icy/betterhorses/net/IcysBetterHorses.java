@@ -77,6 +77,7 @@ public class IcysBetterHorses implements ModInitializer {
         ModBlocks.init();
         ModEntities.init();
         ModItems.init();
+        BhHorseArmorEnchanting.init(); // 1.21.4 port: replaces AnimalArmorItemMixin
         ModSounds.init();
         ModMenus.init();
         BhBiomeSpawns.register();

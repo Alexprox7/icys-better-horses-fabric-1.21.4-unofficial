@@ -1,5 +1,6 @@
 package icy.betterhorses.net.feature;
 
+import icy.betterhorses.net.BhFeature;
 import icy.betterhorses.net.BhWagonHitch;
 import icy.betterhorses.net.BhWaterline;
 import icy.betterhorses.net.IHorseData;
@@ -32,6 +33,13 @@ public final class SwimBoost implements HorseFeature {
     @Override
     public void tick(AbstractHorse horse, IHorseData data) {
         if (!horse.isInWater()) {
+            return;
+        }
+        // Vanilla Perfected port: unless icy_swimming is on, a horse steered by a player keeps the modpack's own
+        // swimming (HorseBuff floats it high, Horseman's airborne speed keeps it fast) instead of Icy's lift and
+        // 0.3 blocks/tick cap. Unridden and cart-hitched horses keep Icy's handling.
+        if (!BhFeature.ICY_SWIMMING.on() && horse.getControllingPassenger() instanceof Player
+                && !BhWagonHitch.hitched(horse)) {
             return;
         }
 

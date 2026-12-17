@@ -403,6 +403,8 @@
   "config.icys-better-horses.cart_pickup": "Carts pick up mobs",
   "config.icys-better-horses.leaf_passthrough": "Horses pass through leaves",
   "config.icys-better-horses.leaf_passthrough.tooltip": "Off: horses and their riders use normal leaf collision.",
+  "config.icys-better-horses.icy_swimming": "Icy's swimming",
+  "config.icys-better-horses.icy_swimming.tooltip": "On: ridden horses use Icy's floating and water speed cap. Off (Vanilla Perfected default): ridden horses swim as the other horse mods in the pack make them.",
   "config.icys-better-horses.hoof_dust": "Hoof dust",
   "config.icys-better-horses.hoof_dust.tooltip": "Off: no dust puffs where the hooves land.",
   "config.icys-better-horses.rear_neigh": "Neigh when manually rearing",
