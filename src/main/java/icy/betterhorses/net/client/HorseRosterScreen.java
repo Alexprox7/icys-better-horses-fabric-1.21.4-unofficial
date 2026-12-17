@@ -279,10 +279,10 @@ public class HorseRosterScreen extends Screen {
         pose.translate(0f, cardRise - ly, 0);
 
         if (entry.dead()) {
-            gfx.setColor(DEAD_TINT, DEAD_TINT, DEAD_TINT, 1f);
+            icy.betterhorses.net.client.BhGuiColor.set(gfx, DEAD_TINT, DEAD_TINT, DEAD_TINT, 1f);
         }
         BhScreenDraw.rowPlate(gfx, rowLeft, y, ROWS_WIDTH, ROW_HEIGHT);
-        gfx.setColor(1f, 1f, 1f, 1f);
+        icy.betterhorses.net.client.BhGuiColor.set(gfx, 1f, 1f, 1f, 1f);
 
         int textX = rowLeft + 6;
         if (entry.active()) {
@@ -369,11 +369,11 @@ public class HorseRosterScreen extends Screen {
             pose.scale(sc, sc, 1);
             pose.translate(-ccx, -y, 0);
         }
-        gfx.setColor(((tint >> 16) & 255) / 255f, ((tint >> 8) & 255) / 255f,
+        icy.betterhorses.net.client.BhGuiColor.set(gfx, ((tint >> 16) & 255) / 255f, ((tint >> 8) & 255) / 255f,
                 (tint & 255) / 255f, ((tint >>> 24) & 255) / 255f);
-        gfx.blit(BhScreenDraw.CROSS_BUTTON_TEXTURE, x, y, 0.0F, 0.0F,
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, BhScreenDraw.CROSS_BUTTON_TEXTURE, x, y, 0.0F, 0.0F,
                 BTN_DISOWN_WIDTH, BTN_DISOWN_HEIGHT, BTN_DISOWN_WIDTH, BTN_DISOWN_HEIGHT);
-        gfx.setColor(1f, 1f, 1f, 1f);
+        icy.betterhorses.net.client.BhGuiColor.set(gfx, 1f, 1f, 1f, 1f);
         pose.popPose();
     }
 
@@ -442,7 +442,7 @@ public class HorseRosterScreen extends Screen {
         boolean drawn = false;
         if (settled && preview != null) {
             if (selected.dead()) {
-                gfx.setColor(DEAD_MODEL_TINT, DEAD_MODEL_TINT, DEAD_MODEL_TINT, 1f);
+                icy.betterhorses.net.client.BhGuiColor.set(gfx, DEAD_MODEL_TINT, DEAD_MODEL_TINT, DEAD_MODEL_TINT, 1f);
             }
             try {
                 renderPreviewModel(gfx, preview, x, modelTop, x + width, modelBottom, mouseX, mouseY);
@@ -450,7 +450,7 @@ public class HorseRosterScreen extends Screen {
             } catch (Exception e) {
                 HorsePreviewCache.markBroken(selected.horseId(), e);
             } finally {
-                gfx.setColor(1f, 1f, 1f, 1f);
+                icy.betterhorses.net.client.BhGuiColor.set(gfx, 1f, 1f, 1f, 1f);
             }
         }
         if (settled && !drawn) {

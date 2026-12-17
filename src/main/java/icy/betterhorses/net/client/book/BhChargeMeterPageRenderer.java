@@ -30,7 +30,7 @@ public class BhChargeMeterPageRenderer extends BookTextPageRenderer {
         pose.pushPose();
         pose.translate((BookEntryScreen.PAGE_WIDTH - ICON * ZOOM) / 2.0F, ICON_Y, 0);
         pose.scale(ZOOM, ZOOM, 1);
-        guiGraphics.blit(BhAbilityBadges.chargeIcon(percent),
+        guiGraphics.blit(net.minecraft.client.renderer.RenderType::guiTextured, BhAbilityBadges.chargeIcon(percent),
                 0, 0, 0.0F, 0.0F, ICON, ICON, ICON, ICON);
         pose.popPose();
     }

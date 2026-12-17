@@ -64,17 +64,20 @@ public final class HorseCartRenderer extends GeoEntityRenderer<HorseCartEntity> 
     }
 
     @Override
-    public void render(HorseCartEntity cart, float yaw, float partialTick, PoseStack pose,
+    public void render(net.minecraft.client.renderer.entity.state.EntityRenderState state, PoseStack pose,
                        MultiBufferSource buffers, int light) {
-        Vec3 glued = cart.gluedRenderPosition(partialTick);
+        // 1.21.4 port: GeckoLib 4.8 keeps the extracted entity and partial tick in the renderer
+        HorseCartEntity cart = this.animatable;
+        float partialTick = this.partialTick;
+        Vec3 glued = cart == null ? null : cart.gluedRenderPosition(partialTick);
         if (glued != null) {
             Vec3 normal = cart.getPosition(partialTick);
             pose.pushPose();
             pose.translate(glued.x - normal.x, glued.y - normal.y, glued.z - normal.z);
-            super.render(cart, yaw, partialTick, pose, buffers, light);
+            super.render(state, pose, buffers, light);
             pose.popPose();
             return;
         }
-        super.render(cart, yaw, partialTick, pose, buffers, light);
+        super.render(state, pose, buffers, light);
     }
 }

@@ -42,8 +42,8 @@ public final class BhInventoryEffects {
         int y = top;
         MobEffectInstance hovered = null;
         for (MobEffectInstance effect : effects) {
-            gfx.blitSprite(wide ? LARGE : SMALL, x, y, wide ? 120 : 32, 32);
-            gfx.blit(x + (wide ? 6 : 7), y + 7, 0, 18, 18, mc.getMobEffectTextures().get(effect.getEffect()));
+            gfx.blitSprite(net.minecraft.client.renderer.RenderType::guiTextured, wide ? LARGE : SMALL, x, y, wide ? 120 : 32, 32);
+            gfx.blitSprite(net.minecraft.client.renderer.RenderType::guiTextured, mc.getMobEffectTextures().get(effect.getEffect()), x + (wide ? 6 : 7), y + 7, 18, 18); // 1.21.4 port
             if (wide) {
                 gfx.drawString(font, name(effect), x + 28, y + 6, 0xFFFFFF);
                 gfx.drawString(font, MobEffectUtil.formatDuration(effect, 1.0F, tickrate), x + 28, y + 16, 0x7F7F7F);

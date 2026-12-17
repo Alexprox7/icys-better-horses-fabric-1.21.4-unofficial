@@ -20,8 +20,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(KeyboardInput.class)
 public abstract class KeyboardInputMixin extends ClientInput {
 
-    @Inject(method = "tick(ZF)V", at = @At("TAIL"))
-    private void bh_applyHorseAutodrive(boolean sneaking, float sneakingSpeedMultiplier, CallbackInfo ci) {
+    @Inject(method = "tick()V", at = @At("TAIL")) // 1.21.4 port: tick() lost its parameters
+    private void bh_applyHorseAutodrive(CallbackInfo ci) {
         Minecraft client = Minecraft.getInstance();
         LocalPlayer player = client.player;
         Screen screen = client.screen;
@@ -49,15 +49,15 @@ public abstract class KeyboardInputMixin extends ClientInput {
                 tick,
                 mounted,
                 horseId,
-                this.up,
-                this.down,
-                this.left,
-                this.right,
+                this.keyPresses.forward(), // 1.21.4 port: up/down/left/right -> keyPresses record
+                this.keyPresses.backward(),
+                this.keyPresses.left(),
+                this.keyPresses.right(),
                 this.forwardImpulse,
                 this.leftImpulse
         );
 
-        boolean held = this.up;
+        boolean held = this.keyPresses.forward();
         boolean forwardDown = output.forwardDown();
         float forwardImpulse = output.forwardImpulse();
         float leftImpulse = output.leftImpulse();
@@ -65,7 +65,7 @@ public abstract class KeyboardInputMixin extends ClientInput {
         if (output.active()) {
             HorseGearController.INSTANCE.reset();
         } else if (HorseGearController.INSTANCE
-                .tick(mounted, riddenHorse, this.up, this.down)
+                .tick(mounted, riddenHorse, this.keyPresses.forward(), this.keyPresses.backward())
                 .geared()) {
             geared = true;
             forwardDown = true;
@@ -74,10 +74,9 @@ public abstract class KeyboardInputMixin extends ClientInput {
         HccThrottle.tick(riddenHorse, output.active() || geared, held);
         HorseGearController.INSTANCE.driving(output.active() || geared ? forwardImpulse : Float.NaN);
 
-        this.up = forwardDown;
-        this.down = output.backDown();
-        this.left = output.leftDown();
-        this.right = output.rightDown();
+        net.minecraft.world.entity.player.Input keys = this.keyPresses;
+        this.keyPresses = new net.minecraft.world.entity.player.Input(forwardDown, output.backDown(),
+                output.leftDown(), output.rightDown(), keys.jump(), keys.shift(), keys.sprint());
         this.leftImpulse = leftImpulse;
         this.forwardImpulse = forwardImpulse;
     }

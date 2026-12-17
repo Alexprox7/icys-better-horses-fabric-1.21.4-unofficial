@@ -56,7 +56,7 @@ public abstract class AbstractContainerScreenMixin {
         BhSlotFlash.trigger(slotId);
         Player player = Minecraft.getInstance().player;
         if (player != null) {
-            player.sendSystemMessage(Component.translatable(messageKey));
+            player.displayClientMessage(Component.translatable(messageKey), false); // 1.21.4 port
         }
     }
 }

@@ -14,12 +14,12 @@ public final class HaflingerStabilizerGeoModel extends GeoModel<HorseStabilizerA
             ResourceLocation.fromNamespaceAndPath(IcysBetterHorses.MOD_ID, "animations/st.animation.json");
 
     @Override
-    public ResourceLocation getModelResource(HorseStabilizerAnimatable animatable) {
+    public ResourceLocation getModelResource(HorseStabilizerAnimatable animatable, software.bernie.geckolib.renderer.GeoRenderer<HorseStabilizerAnimatable> bhRenderer) { // 1.21.4 port: + renderer
         return MODEL;
     }
 
     @Override
-    public ResourceLocation getTextureResource(HorseStabilizerAnimatable animatable) {
+    public ResourceLocation getTextureResource(HorseStabilizerAnimatable animatable, software.bernie.geckolib.renderer.GeoRenderer<HorseStabilizerAnimatable> bhRenderer) { // 1.21.4 port: + renderer
         return TEXTURE;
     }
 

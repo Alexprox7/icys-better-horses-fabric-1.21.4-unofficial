@@ -138,11 +138,11 @@ public abstract class HorseInventoryScreenMixin extends AbstractContainerScreen<
                 BH_VANILLA_IMAGE_HEIGHT - BH_TOP_SECTION_HEIGHT);
 
         if (horse.isSaddleable()) {
-            gfx.blitSprite(BH_SLOT_SPRITE, x + 7, y + 17, 18, 18);
+            gfx.blitSprite(net.minecraft.client.renderer.RenderType::guiTextured, BH_SLOT_SPRITE, x + 7, y + 17, 18, 18);
         }
 
         if (horse.canUseSlot(EquipmentSlot.BODY)) {
-            gfx.blitSprite(BH_SLOT_SPRITE, x + 7, y + 35, 18, 18);
+            gfx.blitSprite(net.minecraft.client.renderer.RenderType::guiTextured, BH_SLOT_SPRITE, x + 7, y + 35, 18, 18);
         }
 
         this.bh_drawGearPanel(gfx);
@@ -242,7 +242,7 @@ public abstract class HorseInventoryScreenMixin extends AbstractContainerScreen<
         gfx.pose().translate(-BH_STAR_SIZE / 2.0F, -BH_STAR_SIZE / 2.0F, 0.0F);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
-        gfx.blit(star, 0, 0, 0.0F, 0.0F, BH_STAR_SIZE, BH_STAR_SIZE, BH_STAR_SIZE, BH_STAR_SIZE);
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, star, 0, 0, 0.0F, 0.0F, BH_STAR_SIZE, BH_STAR_SIZE, BH_STAR_SIZE, BH_STAR_SIZE);
         RenderSystem.disableBlend();
         gfx.pose().popPose();
         float textAlpha = BhAnim.clamp01((this.bh_starHover - 0.35F) / 0.65F);
@@ -289,7 +289,7 @@ public abstract class HorseInventoryScreenMixin extends AbstractContainerScreen<
         for (int i = 0; i < GearSlot.COUNT; i++) {
             int slotIndex = this.bh_getGearSlotIndex(i);
             if (slotIndex >= 0 && this.menu.getSlot(slotIndex).isActive()) {
-                gfx.blitSprite(BH_SLOT_SPRITE, x + i * 18, y, 18, 18);
+                gfx.blitSprite(net.minecraft.client.renderer.RenderType::guiTextured, BH_SLOT_SPRITE, x + i * 18, y, 18, 18);
             }
         }
         if (!this.bh_hasUpgradedSaddleInMenu()) {
@@ -317,7 +317,7 @@ public abstract class HorseInventoryScreenMixin extends AbstractContainerScreen<
         Slot slot = this.menu.getSlot(index);
         int x = this.leftPos + slot.x;
         int y = this.topPos + slot.y;
-        gfx.blitSprite(BH_SLOT_SPRITE, x - 1, y - 1, 18, 18);
+        gfx.blitSprite(net.minecraft.client.renderer.RenderType::guiTextured, BH_SLOT_SPRITE, x - 1, y - 1, 18, 18);
         if (slot.hasItem()) {
             return;
         }
@@ -359,7 +359,7 @@ public abstract class HorseInventoryScreenMixin extends AbstractContainerScreen<
         int y = this.topPos + BH_CHEST_PANEL_Y;
         for (int row = 0; row < this.bh_chestRows(); row++) {
             for (int col = 0; col < 9; col++) {
-                gfx.blitSprite(BH_SLOT_SPRITE, x + col * 18, y + row * 18, 18, 18);
+                gfx.blitSprite(net.minecraft.client.renderer.RenderType::guiTextured, BH_SLOT_SPRITE, x + col * 18, y + row * 18, 18, 18);
             }
         }
     }
@@ -399,7 +399,7 @@ public abstract class HorseInventoryScreenMixin extends AbstractContainerScreen<
     @Unique
     private static void bh_blitGui(GuiGraphics gfx, ResourceLocation texture,
                                    int x, int y, int u, int v, int width, int height) {
-        gfx.blit(texture, x, y, (float) u, (float) v, width, height, 256, 256);
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, texture, x, y, (float) u, (float) v, width, height, 256, 256);
     }
 
     @Unique

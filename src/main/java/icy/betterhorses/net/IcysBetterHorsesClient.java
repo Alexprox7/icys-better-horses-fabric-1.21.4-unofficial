@@ -239,9 +239,7 @@ public class IcysBetterHorsesClient implements ClientModInitializer {
                     IcysBetterHorses.MOD_ID, "item/stable_handbook_book");
             context.addModels(model);
         });
-        net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry.ITEM.register(
-                (stack, tintIndex) -> -1,
-                ModItems.BREED_SPAWN_EGGS.toArray(new net.minecraft.world.item.Item[0]));
+        // 1.21.4 port: item tints live in assets/*/items/*.json; the eggs have their own untinted textures
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> {
             ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
             if (!id.getNamespace().equals(IcysBetterHorses.MOD_ID) || lines.isEmpty()) {

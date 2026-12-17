@@ -265,7 +265,7 @@ public class CartScreen extends AbstractContainerScreen<CartMenu> {
 
         for (Slot slot : this.menu.slots) {
             if (slot.isActive()) {
-                gfx.blitSprite(SLOT_SPRITE, x + slot.x - 1, y + slot.y - 1, 18, 18);
+                gfx.blitSprite(net.minecraft.client.renderer.RenderType::guiTextured, SLOT_SPRITE, x + slot.x - 1, y + slot.y - 1, 18, 18);
             }
         }
 
@@ -294,7 +294,7 @@ public class CartScreen extends AbstractContainerScreen<CartMenu> {
     private void drawTab(GuiGraphics gfx, int tab, boolean selected) {
         int x = this.leftPos + tab * TAB_STEP;
         int y = this.topPos - TAB_H;
-        gfx.blitSprite(ResourceLocation.withDefaultNamespace("container/creative_inventory/tab_top_"
+        gfx.blitSprite(net.minecraft.client.renderer.RenderType::guiTextured, ResourceLocation.withDefaultNamespace("container/creative_inventory/tab_top_"
                 + (selected ? "selected_" : "unselected_") + (tab + 1)), x, y, TAB_W, 32);
         ItemStack icon = switch (tab) {
             case CartMenu.TAB_CARGO -> new ItemStack(Items.CHEST);
@@ -324,7 +324,7 @@ public class CartScreen extends AbstractContainerScreen<CartMenu> {
             gfx.enableScissor(x + 1, y + 1, x + w - 1, y + h - 1);
             this.drawCart(gfx, model, type, x + w / 2, y + (h - 12) / 2 + 3);
             gfx.disableScissor();
-            RenderSystem.clear(GL11.GL_DEPTH_BUFFER_BIT, Minecraft.ON_OSX);
+            RenderSystem.clear(GL11.GL_DEPTH_BUFFER_BIT); // 1.21.4 port
         }
 
         if (this.lockedView()) {
@@ -393,8 +393,8 @@ public class CartScreen extends AbstractContainerScreen<CartMenu> {
         Lighting.setupForEntityInInventory();
         EntityRenderDispatcher dispatcher = this.minecraft.getEntityRenderDispatcher();
         dispatcher.setRenderShadow(false);
-        RenderSystem.runAsFancy(() -> dispatcher.render(model, dx, -0.9D, dz, 0.0F, 1.0F, pose,
-                gfx.bufferSource(), 0xF000F0));
+        // 1.21.4 port: runAsFancy is gone and the yaw argument too; the buffer comes from drawSpecial
+        gfx.drawSpecial(buffers -> dispatcher.render(model, dx, -0.9D, dz, 1.0F, pose, buffers, 0xF000F0));
         gfx.flush();
         dispatcher.setRenderShadow(true);
         pose.popPose();
@@ -537,8 +537,8 @@ public class CartScreen extends AbstractContainerScreen<CartMenu> {
         if (slot instanceof CartMenu.RigSlot rig && rig.kind() == CartType.Attachment.CHEST
                 && rig.hasItem() && !this.menu.chestEmpty()) {
             BhSlotFlash.trigger(slotId);
-            this.minecraft.player.sendSystemMessage(
-                    Component.translatable("message.icys-better-horses.cart_chest_in_use"));
+            this.minecraft.player.displayClientMessage( // 1.21.4 port: sendSystemMessage is server-only
+                    Component.translatable("message.icys-better-horses.cart_chest_in_use"), false);
             return;
         }
         super.slotClicked(slot, slotId, mouseButton, type);
@@ -563,7 +563,7 @@ public class CartScreen extends AbstractContainerScreen<CartMenu> {
         @Override
         protected void renderWidget(GuiGraphics gfx, int mouseX, int mouseY, float partialTick) {
             boolean lit = this.on.getAsBoolean();
-            gfx.blitSprite(!lit ? BUTTON_OFF : this.isHoveredOrFocused() ? BUTTON_LIT : BUTTON,
+            gfx.blitSprite(net.minecraft.client.renderer.RenderType::guiTextured, !lit ? BUTTON_OFF : this.isHoveredOrFocused() ? BUTTON_LIT : BUTTON,
                     this.getX(), this.getY(), this.width, this.height);
             int bx = this.getX() + 3;
             int by = this.getY() + 3;
@@ -607,7 +607,7 @@ public class CartScreen extends AbstractContainerScreen<CartMenu> {
             gfx.fill(x, y, x + 1, y + 11, 0xFF373737);
             gfx.fill(x + 1, y + 11, x + 22, y + 12, PANEL_HIGHLIGHT);
             gfx.fill(x + 21, y + 1, x + 22, y + 12, PANEL_HIGHLIGHT);
-            gfx.blitSprite(!serverOn ? BUTTON_OFF : this.isHoveredOrFocused() ? BUTTON_LIT : BUTTON,
+            gfx.blitSprite(net.minecraft.client.renderer.RenderType::guiTextured, !serverOn ? BUTTON_OFF : this.isHoveredOrFocused() ? BUTTON_LIT : BUTTON,
                     on ? x + 11 : x + 1, y + 1, 10, 10);
             if (!serverOn) {
                 gfx.pose().pushPose();
@@ -688,7 +688,7 @@ public class CartScreen extends AbstractContainerScreen<CartMenu> {
         protected void renderWidget(GuiGraphics gfx, int mouseX, int mouseY, float partialTick) {
             RenderSystem.enableBlend();
             RenderSystem.defaultBlendFunc();
-            gfx.blit(HORSE_ICON, this.getX(), this.getY(), 0.0F, 0.0F, 16, 21, 16, 21);
+            gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, HORSE_ICON, this.getX(), this.getY(), 0.0F, 0.0F, 16, 21, 16, 21);
             RenderSystem.disableBlend();
         }
 

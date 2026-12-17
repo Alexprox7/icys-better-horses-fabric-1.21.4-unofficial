@@ -71,7 +71,7 @@ public final class BhScreenDraw {
     }
 
     public static void panelTexture(GuiGraphics gfx, int x, int y, int width, int height, ResourceLocation texture) {
-        gfx.blit(texture, x, y, 0.0F, 0.0F, width, height, width, height);
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, texture, x, y, 0.0F, 0.0F, width, height, width, height);
     }
 
     public static void textureButton(GuiGraphics gfx, Font font, ResourceLocation texture,
@@ -106,14 +106,14 @@ public final class BhScreenDraw {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         tint(gfx, color);
-        gfx.blit(texture, x, y, 0.0F, 0.0F, width, height, width, height);
-        gfx.setColor(1f, 1f, 1f, 1f);
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, texture, x, y, 0.0F, 0.0F, width, height, width, height);
+        icy.betterhorses.net.client.BhGuiColor.set(gfx, 1f, 1f, 1f, 1f);
         RenderSystem.disableBlend();
     }
 
     public static void rowPlate(GuiGraphics gfx, int x, int rowTop, int rowWidth, int rowHeight) {
         int texHeight = rowHeight + 2;
-        gfx.blit(ROW_TEXTURE, x, rowTop - 1, 0.0F, 0.0F,
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, ROW_TEXTURE, x, rowTop - 1, 0.0F, 0.0F,
                 rowWidth, texHeight, rowWidth, texHeight);
     }
 
@@ -126,8 +126,8 @@ public final class BhScreenDraw {
                               Component label, int color, int textColor, boolean shadow) {
         if (TEXTURED_BUTTONS) {
             tint(gfx, color);
-            gfx.blitSprite(BUTTON_SPRITE, x, y, width, height);
-            gfx.setColor(1f, 1f, 1f, 1f);
+            gfx.blitSprite(net.minecraft.client.renderer.RenderType::guiTextured, BUTTON_SPRITE, x, y, width, height);
+            icy.betterhorses.net.client.BhGuiColor.set(gfx, 1f, 1f, 1f, 1f);
         } else {
             gfx.fill(x, y, x + width, y + height, color);
         }
@@ -148,7 +148,7 @@ public final class BhScreenDraw {
     private static final int ERROR_WASH = 0x99C43A3A;
 
     private static void tint(GuiGraphics gfx, int color) {
-        gfx.setColor(
+        icy.betterhorses.net.client.BhGuiColor.set(gfx, 
                 ((color >> 16) & 255) / 255f,
                 ((color >> 8) & 255) / 255f,
                 (color & 255) / 255f,

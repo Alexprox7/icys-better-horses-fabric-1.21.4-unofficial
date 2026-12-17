@@ -60,7 +60,7 @@ public final class BhVector {
 
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
-        RenderSystem.setShader(GameRenderer::getPositionColorShader);
+        RenderSystem.setShader(net.minecraft.client.renderer.CoreShaders.POSITION_COLOR); // 1.21.4 port
         Matrix4f pose = gfx.pose().last().pose();
         BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
         for (int i = 0; i < builder.vertices; i++) {

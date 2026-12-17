@@ -7,12 +7,12 @@ import software.bernie.geckolib.model.GeoModel;
 public final class HorseCartGeoModel extends GeoModel<HorseCartEntity> {
 
     @Override
-    public ResourceLocation getModelResource(HorseCartEntity cart) {
+    public ResourceLocation getModelResource(HorseCartEntity cart, software.bernie.geckolib.renderer.GeoRenderer<HorseCartEntity> bhRenderer) { // 1.21.4 port: + renderer
         return cart.type().model();
     }
 
     @Override
-    public ResourceLocation getTextureResource(HorseCartEntity cart) {
+    public ResourceLocation getTextureResource(HorseCartEntity cart, software.bernie.geckolib.renderer.GeoRenderer<HorseCartEntity> bhRenderer) { // 1.21.4 port: + renderer
         return cart.type().texture();
     }
 

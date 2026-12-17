@@ -170,8 +170,9 @@ public class BhCartModelsPageRenderer extends BookPageRenderer<BhCartModelsPage>
         EntityRenderDispatcher dispatcher = this.mc.getEntityRenderDispatcher();
         dispatcher.overrideCameraOrientation(lean.conjugate(new Quaternionf()).rotateY((float) Math.PI));
         dispatcher.setRenderShadow(false);
-        RenderSystem.runAsFancy(() -> dispatcher.render(drawn, 0.0D, 0.0D, 0.0D, 0.0F, 1.0F,
-                pose, guiGraphics.bufferSource(), 15728880));
+        // 1.21.4 port: runAsFancy and the yaw argument are gone; the buffer comes from drawSpecial
+        guiGraphics.drawSpecial(buffers -> dispatcher.render(drawn, 0.0D, 0.0D, 0.0D, 1.0F,
+                pose, buffers, 15728880));
         guiGraphics.flush();
         dispatcher.setRenderShadow(true);
 

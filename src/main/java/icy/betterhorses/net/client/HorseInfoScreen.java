@@ -212,7 +212,7 @@ public class HorseInfoScreen extends Screen {
                 Component.translatable("screen.icys-better-horses.info.treat"),
                 treat == null
                         ? Component.translatable("screen.icys-better-horses.info.treat_unknown")
-                        : BuiltInRegistries.ITEM.get(treat).getDescription());
+                        : BuiltInRegistries.ITEM.getValue(treat).getName() /* 1.21.4 port */);
 
         renderDisownSection(gfx, font, left, top, mouseX, mouseY);
 

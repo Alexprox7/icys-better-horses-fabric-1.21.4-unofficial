@@ -165,7 +165,7 @@ public class BhBreedCoatsPageRenderer extends BookPageRenderer<BhBreedCoatsPage>
         }
 
         ResourceLocation typeId = ResourceLocation.tryParse(this.getPage().getEntityId());
-        EntityType<?> type = typeId == null ? null : BuiltInRegistries.ENTITY_TYPE.get(typeId);
+        EntityType<?> type = typeId == null ? null : BuiltInRegistries.ENTITY_TYPE.getValue(typeId) /* 1.21.4 port */;
         if (type == null) {
             markErrored("unknown entity type " + this.getPage().getEntityId(), null);
             return;

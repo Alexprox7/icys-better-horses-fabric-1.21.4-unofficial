@@ -190,7 +190,7 @@ public final class RiderPanel {
             } else {
                 RenderSystem.enableBlend();
                 RenderSystem.defaultBlendFunc();
-                gfx.blit(HORSE_ICON, 0, 0, 0.0F, 0.0F, ICON_W, ICON_H, ICON_W, ICON_H);
+                gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, HORSE_ICON, 0, 0, 0.0F, 0.0F, ICON_W, ICON_H, ICON_W, ICON_H);
                 RenderSystem.disableBlend();
             }
             gfx.pose().popPose();

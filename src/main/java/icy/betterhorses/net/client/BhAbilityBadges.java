@@ -212,15 +212,15 @@ public final class BhAbilityBadges {
         int left = x + slide;
         int tint = (Math.round(255.0F * a) << 24) | 0xFFFFFF;
         tint(gfx, tint);
-        gfx.blit(plate.tex(), left, y, 0.0F, 0.0F, plate.width(), HEIGHT, plate.width(), HEIGHT);
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, plate.tex(), left, y, 0.0F, 0.0F, plate.width(), HEIGHT, plate.width(), HEIGHT);
         ResourceLocation own = badge.icon();
         if (present(own)) {
-            gfx.blit(own, left + plate.iconX(), y + ICON_Y, 0.0F, 0.0F, ICON, ICON, ICON, ICON);
+            gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, own, left + plate.iconX(), y + ICON_Y, 0.0F, 0.0F, ICON, ICON, ICON, ICON);
         } else {
             ItemStack stock = STOCK_ICONS.get(badge.key);
             if (stock != null) gfx.renderItem(stock, left + plate.iconX(), y + ICON_Y);
         }
-        gfx.setColor(1f, 1f, 1f, 1f);
+        icy.betterhorses.net.client.BhGuiColor.set(gfx, 1f, 1f, 1f, 1f);
         float labelScale = fit(font, badge.label, plate.textW());
         small(gfx, font, badge.label, left + plate.textX(), y + TEXT_Y, BhAnim.fade(INK, a), labelScale);
         int rawValue = font.width(badge.value);
@@ -239,9 +239,9 @@ public final class BhAbilityBadges {
         int span = Math.round(BAR_W * badge.fill);
         if (span > 0) {
             tint(gfx, BhAnim.fade(badge.cooling ? FILL_COOL : FILL, a));
-            gfx.blit(BAR, left + BAR_X, y, BAR_X, 0.0F, span, HEIGHT, WIDE.width(), HEIGHT);
+            gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, BAR, left + BAR_X, y, BAR_X, 0.0F, span, HEIGHT, WIDE.width(), HEIGHT);
         }
-        gfx.setColor(1f, 1f, 1f, 1f);
+        icy.betterhorses.net.client.BhGuiColor.set(gfx, 1f, 1f, 1f, 1f);
     }
 
     private static float fit(Font font, Component text, int room) {
@@ -295,7 +295,7 @@ public final class BhAbilityBadges {
         int x = besideHotbar(screenW, spot.side(), spot.gap());
         int y = screenH - HOTBAR_HEIGHT + (HOTBAR_HEIGHT - BASH_SIZE) / 2;
         int frame = Math.clamp(Math.round(charge * BASH_FRAMES / 100.0F), 0, BASH_FRAMES);
-        gfx.blit(BASH[frame], x, y, 0.0F, 0.0F, BASH_SIZE, BASH_SIZE, BASH_SIZE, BASH_SIZE);
+        gfx.blit(net.minecraft.client.renderer.RenderType::guiTextured, BASH[frame], x, y, 0.0F, 0.0F, BASH_SIZE, BASH_SIZE, BASH_SIZE, BASH_SIZE);
     }
 
     private static int besideHotbar(int screenW, BhConfig.Side side, int gap) {
@@ -309,7 +309,7 @@ public final class BhAbilityBadges {
     }
 
     private static void tint(GuiGraphics gfx, int color) {
-        gfx.setColor(((color >> 16) & 255) / 255f, ((color >> 8) & 255) / 255f,
+        icy.betterhorses.net.client.BhGuiColor.set(gfx, ((color >> 16) & 255) / 255f, ((color >> 8) & 255) / 255f,
                 (color & 255) / 255f, ((color >>> 24) & 255) / 255f);
     }
 
