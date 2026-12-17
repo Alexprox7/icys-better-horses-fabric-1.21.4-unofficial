@@ -29,8 +29,9 @@ public enum BhFeature {
     HORSE_DEFEND("horse_defend", true),
     HORSE_SPOOK("horse_spook", true),
     HORSE_PVP("horse_pvp", true),
-    // Vanilla Perfected port: off = ridden horses swim as the rest of the modpack makes them (HorseBuff, Horseman)
-    ICY_SWIMMING("icy_swimming", false, false);
+    // Vanilla Perfected port: off = ridden horses swim as the rest of the modpack makes them (HorseBuff, Horseman).
+    // On by default: measured in the modpack, Icy's swimming floats too and is ~1.5-1.8x faster.
+    ICY_SWIMMING("icy_swimming");
 
     private static final Map<String, BhFeature> BY_KEY = new HashMap<>();
 
