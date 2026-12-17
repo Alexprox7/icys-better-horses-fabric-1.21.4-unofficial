@@ -1,6 +1,5 @@
 package icy.betterhorses.net;
 
-import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import net.minecraft.world.entity.Entity;
 
 final class BhYsmMaids {
@@ -8,6 +7,7 @@ final class BhYsmMaids {
     private BhYsmMaids() {}
 
     static boolean ysm(Entity entity) {
-        return entity instanceof EntityMaid maid && maid.isYsmModel();
+        // 1.21.4 port: Touhou Little Maid has no 1.21.4 Fabric build, so no YSM maid can exist
+        return false;
     }
 }
