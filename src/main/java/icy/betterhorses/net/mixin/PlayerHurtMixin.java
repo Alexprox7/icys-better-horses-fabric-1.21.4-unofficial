@@ -20,7 +20,7 @@ public abstract class PlayerHurtMixin {
     @WrapOperation(method = "actuallyHurt", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/entity/player/Player;setHealth(F)V"))
     private void bh_rescueRider(Player player, float health, Operation<Void> setHealth,
-                                DamageSource source, float amount) {
+                                ServerLevel bhLevel, DamageSource source, float amount) { // 1.21.4 port: + ServerLevel
         if (health <= 0.0F && player.level() instanceof ServerLevel level
                 && BhSecondChance.intercept(level, player, source, player.getHealth() - health)) {
             return;
@@ -29,7 +29,7 @@ public abstract class PlayerHurtMixin {
     }
 
     @Inject(method = "actuallyHurt", at = @At("TAIL"))
-    private void bh_rouseHorses(DamageSource source, float amount, CallbackInfo ci) {
+    private void bh_rouseHorses(ServerLevel bhLevel, DamageSource source, float amount, CallbackInfo ci) { // 1.21.4 port: + ServerLevel
         Player self = (Player) (Object) this;
         if (!BhConfig.horseCombatEnabled()
                 || !(self.level() instanceof ServerLevel level)

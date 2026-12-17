@@ -93,7 +93,7 @@ public abstract class MobCartPassengerMixin {
     }
 
     @Inject(method = "doHurtTarget", at = @At("HEAD"), cancellable = true)
-    private void bh_landNoHitsInCart(Entity target, CallbackInfoReturnable<Boolean> cir) {
+    private void bh_landNoHitsInCart(net.minecraft.server.level.ServerLevel bhLevel, Entity target, CallbackInfoReturnable<Boolean> cir) { // 1.21.4 port: + ServerLevel
         if (this.bh_isCartCargo()) {
             cir.setReturnValue(false);
         }
