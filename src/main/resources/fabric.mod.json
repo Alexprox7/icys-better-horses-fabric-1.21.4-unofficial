@@ -32,11 +32,11 @@
 	],
 	"depends": {
 		"fabricloader": ">=0.16.14",
-		"minecraft": "~1.21.1",
+		"minecraft": "~1.21.4",
 		"java": ">=21",
-		"fabric-api": ">=0.116.15+1.21.1",
-		"geckolib": ">=4.7.5 <5",
-		"modonomicon": ">=1.120.4"
+		"fabric-api": ">=0.119.3",
+		"geckolib": ">=4.8.5 <5",
+		"modonomicon": "*"
 	},
 	"suggests": {
 		"modmenu": "*",
