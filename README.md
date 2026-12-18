@@ -1,61 +1,45 @@
-# Icy's Better Horses
+# Icy's Better Horses — porting NON UFFICIALE 1.21.4 (Fabric)
 
-A Fabric mod for Minecraft 1.21.1 that turns horses from an early-game novelty into long-term companions: ownership and bonding, fifteen real breeds, dedicated tack, carts, and a stack of riding improvements.
+> **English:** this is an **unofficial** Minecraft **1.21.4 Fabric** port of
+> [Icy's Better Horses](https://github.com/Icywhenhot/Icy-s-Better-Horses) by **Icywhenhot**, based on commit `e751687`
+> (1.21.1). It is not the official version and is not endorsed by the author: please do not report its problems to them.
+> Bare Minimum License. The guide is in Italian.
 
-**📖 [Read the wiki](https://icywhenhot.github.io/Icy-s-Better-Horses/)** for full documentation of the mod's systems, items, breeds, and configuration.
+Cavalli come compagni di lunga durata: proprietà e legame, quindici razze con abilità diverse, equipaggiamento, carri e
+molti miglioramenti alla guida.
 
----
+📖 **[Guida rapida](GUIDA.md)** · [README originale](README_ORIGINAL.md) · [wiki dell'autore](https://icywhenhot.github.io/Icy-s-Better-Horses/)
 
-## Features
+## Cosa cambia rispetto all'originale
 
-- **Ownership & bonding**: taming claims a horse as yours, with bond progression that improves its performance.
-- **Fifteen breeds**: breed-specific coats, biome spawning, gender, mixed-breed foals, and inherited stats.
-- **Command wheel**: order a horse to follow, stay, wander, return home, or use supported abilities.
-- **Horse roster**: manage owned horses, whistle for them, send them home, set an active horse, or disown them.
-- **Upgraded Saddle**: unlocks dedicated gear slots for storage, hooves, medkits, and stabilizers.
-- **Horse carts**: tow configurable carts with passenger, cargo, and plough support.
-- **Riding improvements**: gait controls, free look, leaf passthrough, water handling, step-height changes, multi-riding, and more.
-- **Stable Handbook**: an in-game Modonomicon guide covering the mod's systems.
+- Porting completo a Minecraft 1.21.4: rendering, interfacce, ricette, danni, tasti.
+- Nuova opzione **`icy_swimming`** (accesa di base): spegnila se vuoi lasciare il nuoto a cavallo a un'altra mod.
+- Integrazione con **PowerKeys**: le razze sono trattate come cavalli normali, e il cavallo speciale di PowerKeys
+  mantiene identità e statistiche quando diventa una razza.
+- Test automatici in gioco (`src/gametest`).
 
-## Requirements
+## Requisiti
 
 | | |
-|:---|:---|
-| Minecraft | 1.21.1 |
-| Loader | Fabric Loader 0.16.14+ |
-| Java | 21 or newer |
-| Required | Fabric API 0.116.15+1.21.1, GeckoLib 4.7.5.1+, Modonomicon 1.120.4+ |
-| Optional | Mod Menu 11.0.3+, Cloth Config 15.0.140+ |
+|---|---|
+| Minecraft | 1.21.4 |
+| Loader | Fabric Loader 0.17.0 |
+| Obbligatorie | Fabric API 0.119.3, GeckoLib 4.8.5, Modonomicon per 1.21.4 (1.116.x) |
+| Facoltative | Mod Menu e Cloth Config, per le opzioni in gioco |
 
-## Configuration
+## Compilare
 
-Server and client options are stored in `config/icys-better-horses.json`. The configuration covers feature toggles, horse abilities, balance/spawn tuning, and HUD placement. Mod Menu and Cloth Config provide the optional in-game settings screen.
-
-## Building
-
-Install JDK 21, then run:
+Serve un JDK 21:
 
 ```bash
-./gradlew clean build
+./gradlew build -x test     # jar in build/libs/
 ```
 
-On Windows PowerShell:
+Per avviare il gioco in sviluppo, le librerie contenute nel jar di Modonomicon (fiber, commonmark) vanno estratte in
+`dev-libs/`: Loom non le carica da sole. Dettagli in [docs/port/BUILD_AND_TEST.md](docs/port/BUILD_AND_TEST.md).
 
-```powershell
-.\gradlew.bat clean build
-```
+## Crediti e licenza
 
-The built mod and sources JAR are written to `build/libs/`. The project uses Fabric Loom 1.10.5 and official Mojang mappings.
-
-For development runs:
-
-```bash
-./gradlew runClient
-./gradlew runServer
-```
-
-This branch targets **Minecraft 1.21.1 Fabric** and carries the 2.0.6 feature set in its 1.21.1-compatible implementation.
-
-## License
-
-Licensed under the **Bare Minimum License (BML) v1.0**. See [LICENSE](LICENSE) for the full terms. Code may be used and modified under the license; bundled artwork, textures, models, sounds, music, and documentation remain subject to the BML asset restrictions and anti-reposting terms.
+Mod originale, grafica e modelli: **© 2026 Icywhenhot**, *Bare Minimum License v1.0* (`LICENSE`). La licenza permette i
+port derivati; le **risorse** (texture, modelli, suoni) si possono usare solo come parte della mod e non vanno estratte
+o ridistribuite a parte.
