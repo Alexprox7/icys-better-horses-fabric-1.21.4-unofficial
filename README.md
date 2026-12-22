@@ -8,7 +8,7 @@
 Cavalli come compagni di lunga durata: proprietà e legame, quindici razze con abilità diverse, equipaggiamento, carri e
 molti miglioramenti alla guida.
 
-📖 **[Guida rapida](GUIDA.md)** · [README originale](README_ORIGINAL.md) · [wiki dell'autore](https://icywhenhot.github.io/Icy-s-Better-Horses/)
+📖 **[Guida rapida](GUIDA.md)** · [Jar da scaricare](../../releases) · [README originale](README_ORIGINAL.md) · [wiki dell'autore](https://icywhenhot.github.io/Icy-s-Better-Horses/)
 
 ## Cosa cambia rispetto all'originale
 
